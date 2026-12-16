@@ -133,8 +133,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'villa-concept',
-    name: 'Villa Design Concept',
-    category: 'Design consultation',
+    name: 'Design Consultation & 3D Visuals',
+    category: 'Villa interior concept',
     location: '3D visualisation',
     summary: 'Photoreal concept renders of a full villa interior, from the entrance foyer to the bathrooms.',
     slides: VILLA_SLIDES,

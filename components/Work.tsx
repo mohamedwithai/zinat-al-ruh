@@ -129,7 +129,7 @@ export default function Work() {
             <div className="wk-stage-head">
               <div>
                 <div className="wk-kicker">
-                  <span className="wk-dot" /> {project.category} / Project photographs
+                  <span className="wk-dot" /> {project.category} / {project.id === 'villa-concept' ? '3D renders' : 'Project photographs'}
                 </div>
                 <h3 className="wk-title font-display">{project.name}</h3>
               </div>
