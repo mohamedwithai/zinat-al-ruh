@@ -8,6 +8,7 @@ import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import { SiteWork, DesignConsultant } from '@/components/Divisions';
+import Work from '@/components/Work';
 import About from '@/components/About';
 import Faq from '@/components/Faq';
 import Enquiry from '@/components/Enquiry';
@@ -31,6 +32,7 @@ export default function Page() {
         <Services />
         <SiteWork />
         <DesignConsultant />
+        <Work />
         <About />
         <Faq />
         <Enquiry />

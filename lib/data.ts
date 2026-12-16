@@ -10,7 +10,7 @@ export interface Service {
   icon: IconKey;
   desc: string;
   /** Featured services get a large photo card in the bento grid. */
-  feature?: { image: string; alt: string; href: string; cta: string; tags: string[] };
+  feature?: { image: string; alt: string; href: string; /** Project collection to open in Work in focus. */ collection?: string; cta: string; tags: string[] };
 }
 
 export const SERVICES: Service[] = [
@@ -18,8 +18,9 @@ export const SERVICES: Service[] = [
     feature: {
       image: '/assets/site/03-living-tv.jpg',
       alt: 'Living room with custom TV joinery, completed by Zinat Al Ruh in Dubai',
-      href: '#site-work',
-      cta: 'See completed sites',
+      href: '#work',
+      collection: 'oud-metha',
+      cta: 'See completed projects',
       tags: ['Residential', 'Commercial', 'Joinery', 'MEP coordination', 'Handover'],
     } },
   { num: '02', name: 'Renovation & Finishing',    icon: 'tools',    desc: 'Refurbishment and finishing works that restore and elevate spaces.' },
@@ -31,7 +32,8 @@ export const SERVICES: Service[] = [
     feature: {
       image: '/assets/design/04-formal-living.jpg',
       alt: 'Photoreal 3D render of a villa formal living and dining room',
-      href: '#design-consultant',
+      href: '#work',
+      collection: 'villa-concept',
       cta: 'See design renders',
       tags: ['Space planning', '3D visualisation', 'Material boards'],
     } },
@@ -77,14 +79,18 @@ export const DESIGN_SLIDES: Slide[] = [
   { src: '/assets/design/01-master-bathroom.jpg',label: 'Guest Bathroom · Stone',   meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a stone-finished guest bathroom' },
 ];
 
-// ===== Projects =====
-// A project groups its photos so the showcase can present it as one job.
+// ===== Projects ("Work in focus") =====
+// A project groups its photos into one collection. The first three photos are
+// the ones shown in the staggered layout (the first one large), so lead with
+// the strongest shots. The rest open in the full-screen viewer.
 export interface Project {
   id: string;
   name: string;
-  /** Type and location, shown above the project name. */
-  meta: string;
-  summary?: string;
+  /** Short type, e.g. "Commercial fit-out". */
+  category: string;
+  /** Where, e.g. "Oud Metha, Dubai". */
+  location: string;
+  summary: string;
   slides: Slide[];
 }
 
@@ -94,31 +100,44 @@ export const OUD_METHA_SLIDES: Slide[] = [
   { src: '/assets/site/09-oud-metha-ceiling.jpg',           label: 'Private Office', meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Gypsum ceiling with cove lighting, a round lit feature and a linear air diffuser in the Oud Metha office' },
 ];
 
-export const SITE_PROJECTS: Project[] = [
+/** Residential photos, finished rooms first (the handover shots go last). */
+const bySrc = (srcs: string[]) => srcs.map((s) => SITE_SLIDES.find((x) => x.src.endsWith(s))!);
+export const RESIDENTIAL_SLIDES: Slide[] = bySrc([
+  '02-master-bedroom.jpg',
+  '03-living-tv.jpg',
+  '01-bedroom-wardrobe.jpg',
+  '04-kitchen-units.jpg',
+  '06-dining-handover.jpg',
+  '05-living-handover.jpg',
+]);
+
+/** Design renders, opening with the open-plan living and dining view. */
+export const VILLA_SLIDES: Slide[] = [1, 2, 3, 0, 4, 5, 6].map((i) => DESIGN_SLIDES[i]);
+
+export const PROJECTS: Project[] = [
   {
     id: 'oud-metha',
     name: 'Oud Metha Office',
-    meta: 'Commercial fit-out · Oud Metha, Dubai',
-    summary:
-      'Complete office fit-out in Oud Metha, Dubai, including the office suite, private offices and meeting room.',
+    category: 'Commercial fit-out',
+    location: 'Oud Metha, Dubai',
+    summary: 'A complete office fit-out with an office suite, private offices and a meeting room.',
     slides: OUD_METHA_SLIDES,
   },
   {
     id: 'residential',
-    name: 'Residential Fit-Outs',
-    meta: 'Apartments & homes · Dubai',
-    summary: 'Living rooms, bedrooms and kitchens completed and handed over, with custom joinery throughout.',
-    slides: SITE_SLIDES,
+    name: 'Residential Interiors',
+    category: 'Site execution',
+    location: 'Dubai',
+    summary: 'Bedrooms, living rooms and kitchens completed and handed over, with custom joinery throughout.',
+    slides: RESIDENTIAL_SLIDES,
   },
-];
-
-export const DESIGN_PROJECTS: Project[] = [
   {
     id: 'villa-concept',
-    name: 'Villa Concept Design',
-    meta: 'Concept renders · Villa',
-    summary: 'Photoreal 3D visualisation of a full villa interior, from the entrance foyer to the bathrooms.',
-    slides: DESIGN_SLIDES,
+    name: 'Villa Design Concept',
+    category: 'Design consultation',
+    location: '3D visualisation',
+    summary: 'Photoreal concept renders of a full villa interior, from the entrance foyer to the bathrooms.',
+    slides: VILLA_SLIDES,
   },
 ];
 
@@ -191,8 +210,9 @@ export const NAV_LINKS: { href: string; label: string; num: string }[] = [
   { href: '#services', label: 'Services', num: '02' },
   { href: '#site-work', label: 'Site Work', num: '03' },
   { href: '#design-consultant', label: 'Design', num: '04' },
-  { href: '#about', label: 'About', num: '05' },
-  { href: '#contact', label: 'Contact', num: '06' },
+  { href: '#work', label: 'Projects', num: '05' },
+  { href: '#about', label: 'About', num: '06' },
+  { href: '#contact', label: 'Contact', num: '07' },
 ];
 
 export const WHATSAPP_HREF =

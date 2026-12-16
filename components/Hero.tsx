@@ -69,7 +69,7 @@ export default function Hero({ play }: { play: boolean }) {
           </motion.p>
 
           <motion.div className="hero-cta mt-12 flex flex-wrap items-center gap-6" {...blur(0.7)}>
-            <a href="#site-work" className="cta-btn solid">
+            <a href="#work" className="cta-btn solid">
               See the Work <span className="arrow" />
             </a>
             <a href="#enquiry" className="cta-btn">

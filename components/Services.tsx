@@ -92,7 +92,7 @@ export default function Services() {
                             <li key={t}>{t}</li>
                           ))}
                         </ul>
-                        <a href={f.href} className="bento-link">
+                        <a href={f.href} data-collection={f.collection} className="bento-link">
                           {f.cta} <span aria-hidden="true">→</span>
                         </a>
                       </>

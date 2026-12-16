@@ -1,8 +1,6 @@
 'use client';
 
 import { Reveal, RevealLine } from './Reveal';
-import Gallery from './Gallery';
-import { SITE_PROJECTS, DESIGN_PROJECTS } from '@/lib/data';
 
 export function SiteWork() {
   return (
@@ -42,12 +40,6 @@ export function SiteWork() {
             </Reveal>
           </div>
         </div>
-
-        <Gallery
-          projects={SITE_PROJECTS}
-          autoAdvanceMs={5500}
-          title="Completed sites"
-        />
       </div>
     </section>
   );
@@ -85,12 +77,6 @@ export function DesignConsultant() {
             </Reveal>
           </div>
         </div>
-
-        <Gallery
-          projects={DESIGN_PROJECTS}
-          autoAdvanceMs={5000}
-          title="Design renders"
-        />
       </div>
     </section>
   );
