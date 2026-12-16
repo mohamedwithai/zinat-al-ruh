@@ -7,7 +7,7 @@ import Loader from '@/components/Loader';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
-import { SiteWork, DesignConsultant } from '@/components/Divisions';
+import Divisions from '@/components/Divisions';
 import Work from '@/components/Work';
 import About from '@/components/About';
 import Faq from '@/components/Faq';
@@ -30,8 +30,7 @@ export default function Page() {
       <main style={{ position: 'relative', zIndex: 3 }}>
         <Hero play={loaded} />
         <Services />
-        <SiteWork />
-        <DesignConsultant />
+        <Divisions />
         <Work />
         <About />
         <Faq />
