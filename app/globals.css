@@ -628,7 +628,8 @@
   .team-card-wide .team-info .bio { max-width: 70ch; }
   @media (max-width: 768px) {
     .team-card-wide { grid-template-columns: 1fr; }
-    .team-card-wide .team-photo { aspect-ratio: 4/3; min-height: auto; }
+    .team-card-wide .team-photo { aspect-ratio: 1 / 1; min-height: auto; }
+    .team-card-wide .team-photo img { object-position: center top; }
   }
 
   /* ===== CONTACT — refined ===== */
