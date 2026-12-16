@@ -81,7 +81,7 @@ export default function Enquiry() {
 
   return (
     <section id="enquiry" className="section" data-section="enquiry">
-      <div className="max-w-[1100px] w-full mx-auto">
+      <div className="max-w-[1500px] w-full mx-auto">
         <Reveal className="eyebrow" >
           <span style={{ display: 'inline-block', marginBottom: 28 }}>PROJECT ENQUIRY</span>
         </Reveal>
