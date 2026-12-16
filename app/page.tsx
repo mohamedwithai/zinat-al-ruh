@@ -35,7 +35,8 @@ export default function Page() {
         <Contact />
       </main>
 
-      <TweaksPanel />
+      {/* Theme design tool from the prototype: development only, never shown to visitors. */}
+      {process.env.NODE_ENV !== 'production' && <TweaksPanel />}
     </ScrollProvider>
   );
 }

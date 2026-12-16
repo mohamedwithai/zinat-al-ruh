@@ -5,8 +5,10 @@ import Image from 'next/image';
 import { Reveal } from './Reveal';
 import { WHATSAPP_HREF } from '@/lib/data';
 
-const CASCADE_TEXT =
-  'Let us turn your space into an experience — a complimentary site visit, anywhere in the UAE.';
+// The "complimentary site visit" line lives in the heading just below, so it is
+// not repeated here.
+const CASCADE_TEXT = 'Let us turn your space into an experience.';
+const CASCADE_WORDS = CASCADE_TEXT.split(' ');
 
 export default function Contact() {
   const cascadeRef = useRef<HTMLSpanElement>(null);
@@ -44,9 +46,16 @@ export default function Contact() {
             delay={0.05}
           >
             <span className="letter-cascade" ref={cascadeRef}>
-              {Array.from(CASCADE_TEXT).map((ch, i) => (
-                <span key={i} className={`ch${ch === ' ' ? ' sp' : ''}`}>
-                  {ch === ' ' ? ' ' : ch}
+              {CASCADE_WORDS.map((word, w) => (
+                <span key={w}>
+                  {w > 0 && <span className="ch sp">{' '}</span>}
+                  <span className="wd">
+                    {Array.from(word).map((ch, i) => (
+                      <span key={i} className="ch">
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
                 </span>
               ))}
             </span>

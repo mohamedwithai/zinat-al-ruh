@@ -24,7 +24,15 @@ export default function Hero({ play }: { play: boolean }) {
 
   return (
     <section id="hero" className="section section-hero relative overflow-hidden" data-section="hero">
-      <video className="hero-video" autoPlay muted loop playsInline preload="auto">
+      <video
+        className="hero-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/assets/hero-poster.jpg"
+      >
         <source src="/assets/hero-video.mp4" type="video/mp4" />
       </video>
       <div className="hero-overlay" />
@@ -61,10 +69,10 @@ export default function Hero({ play }: { play: boolean }) {
           </motion.p>
 
           <motion.div className="hero-cta mt-12 flex flex-wrap items-center gap-6" {...blur(0.7)}>
-            <a href="#contact" className="cta-btn solid">
+            <a href="#site-work" className="cta-btn solid">
               See the Work <span className="arrow" />
             </a>
-            <a href="#site-work" className="cta-btn">
+            <a href="#enquiry" className="cta-btn">
               Request a Site Visit <span className="arrow" />
             </a>
           </motion.div>

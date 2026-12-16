@@ -64,9 +64,34 @@ export default function ScrollProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const scrollTo = (target: string | HTMLElement, offset = -20) => {
-    lenisRef.current?.scrollTo(target, { offset });
+  // Default offset stops the jump just below the fixed header, so section titles
+  // are never hidden underneath it. Uses the header's compact (scrolled) height.
+  const headerOffset = () => {
+    const nav = document.querySelector<HTMLElement>('.nav');
+    const h = nav ? Math.min(nav.getBoundingClientRect().height, 96) : 84;
+    return -(h + 12);
   };
+
+  const scrollTo = (target: string | HTMLElement, offset?: number) => {
+    lenisRef.current?.scrollTo(target, { offset: offset ?? headerOffset() });
+  };
+
+  // Route every plain in-page link (hero buttons, footer "Top", ...) through the
+  // same smooth scroll and header offset as the menu.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = (e.target as HTMLElement | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      const id = a?.getAttribute('href')?.slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      lenisRef.current?.scrollTo(el, { offset: id === 'hero' ? 0 : headerOffset() });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 
   return (
     <Ctx.Provider value={{ progress, lenis: lenisRef, scrollTo }}>

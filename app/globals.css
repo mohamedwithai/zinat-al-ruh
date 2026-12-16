@@ -20,6 +20,7 @@
     --gold-deep: #775a19;
     --gold-bright: #e4c294;
     --line: rgba(195, 154, 74, 0.22);
+    --glow-mul: 0.45; /* "Matte" finish: the look the site launched with */
   }
 
   * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; box-sizing: border-box; }
@@ -29,6 +30,8 @@
      mobile. `clip` (not `hidden`) avoids creating a scroll container that would break
      Lenis smooth scroll. */
   html, body { overflow-x: clip; max-width: 100%; }
+  /* Keep in-page jumps clear of the fixed header. */
+  html { scroll-padding-top: 96px; }
 
   .font-display { font-family: var(--font-bodoni), 'Times New Roman', serif; font-weight: 400; font-optical-sizing: auto; }
 
@@ -97,7 +100,14 @@
   /* ===== NAV (floating pill) ===== */
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 22px 4vw; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
   .nav > * { pointer-events: auto; }
-  .nav.scrolled { padding-top: 14px; padding-bottom: 14px; }
+  .nav { transition: background-color .35s, border-color .35s, padding .35s; border-bottom: 1px solid transparent; }
+  .nav.scrolled {
+    padding-top: 14px; padding-bottom: 14px;
+    background: rgba(0,13,24,0.78);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: rgba(228,194,148,0.14);
+  }
   .nav-pill {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 8px 10px;
@@ -711,6 +721,8 @@
   }
   .letter-cascade .ch.is-on { opacity: 1; transform: translateY(0); }
   .letter-cascade .ch.sp { width: 0.32em; }
+  /* Letters are grouped per word so a line can never break inside a word or before punctuation. */
+  .letter-cascade .wd { display: inline-block; white-space: nowrap; }
 
   /* ===== MARQUEE (Contact) ===== */
   .marquee { position: relative; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 56px 0 32px; padding: 28px 0; }
@@ -731,7 +743,7 @@
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
     gap: 16px; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-mute);
   }
-  .footer-bar a { color: inherit; transition: color .3s; }
+  .footer-bar a { color: inherit; transition: color .3s; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
   .footer-bar a:hover { color: var(--ink); }
 
   /* ===== SECTION HEAD (shared) ===== */
