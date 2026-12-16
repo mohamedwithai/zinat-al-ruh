@@ -77,6 +77,51 @@ export const DESIGN_SLIDES: Slide[] = [
   { src: '/assets/design/01-master-bathroom.jpg',label: 'Guest Bathroom · Stone',   meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a stone-finished guest bathroom' },
 ];
 
+// ===== Projects =====
+// A project groups its photos so the showcase can present it as one job.
+export interface Project {
+  id: string;
+  name: string;
+  /** Type and location, shown above the project name. */
+  meta: string;
+  summary?: string;
+  slides: Slide[];
+}
+
+export const OUD_METHA_SLIDES: Slide[] = [
+  { src: '/assets/site/07-oud-metha-office-partitions.jpg', label: 'Office Suite · Glass Partitions', meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Office fit-out in Oud Metha, Dubai, with black-framed glass partitions and a glass-walled meeting room' },
+  { src: '/assets/site/08-oud-metha-office-glass.jpg',      label: 'Private Office · Glass Front',    meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Black-framed glass office front with a glass pivot door, Oud Metha office fit-out in Dubai' },
+  { src: '/assets/site/09-oud-metha-ceiling.jpg',           label: 'Ceiling · Cove Lighting',         meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Gypsum ceiling with cove lighting, a round lit feature and a linear air diffuser in the Oud Metha office' },
+];
+
+export const SITE_PROJECTS: Project[] = [
+  {
+    id: 'oud-metha',
+    name: 'Oud Metha Office',
+    meta: 'Commercial fit-out · Oud Metha, Dubai',
+    summary:
+      'Office fit-out with black-framed glass partitions and doors, a glass-walled meeting room, gypsum ceilings with cove lighting and linear air diffusers.',
+    slides: OUD_METHA_SLIDES,
+  },
+  {
+    id: 'residential',
+    name: 'Residential Fit-Outs',
+    meta: 'Apartments & homes · Dubai',
+    summary: 'Living rooms, bedrooms and kitchens completed and handed over, with custom joinery throughout.',
+    slides: SITE_SLIDES,
+  },
+];
+
+export const DESIGN_PROJECTS: Project[] = [
+  {
+    id: 'villa-concept',
+    name: 'Villa Concept Design',
+    meta: 'Concept renders · Villa',
+    summary: 'Photoreal 3D visualisation of a full villa interior, from the entrance foyer to the bathrooms.',
+    slides: DESIGN_SLIDES,
+  },
+];
+
 // ===== FAQ =====
 // Shown on the page and reused for the FAQPage structured data, so the two always match.
 // Answers only restate what the site already says (no prices or timelines).

@@ -2,7 +2,7 @@
 
 import { Reveal, RevealLine } from './Reveal';
 import Gallery from './Gallery';
-import { SITE_SLIDES, DESIGN_SLIDES } from '@/lib/data';
+import { SITE_PROJECTS, DESIGN_PROJECTS } from '@/lib/data';
 
 export function SiteWork() {
   return (
@@ -44,7 +44,7 @@ export function SiteWork() {
         </div>
 
         <Gallery
-          slides={SITE_SLIDES}
+          projects={SITE_PROJECTS}
           autoAdvanceMs={5500}
           title="Completed sites"
         />
@@ -87,7 +87,7 @@ export function DesignConsultant() {
         </div>
 
         <Gallery
-          slides={DESIGN_SLIDES}
+          projects={DESIGN_PROJECTS}
           autoAdvanceMs={5000}
           title="Design renders"
         />

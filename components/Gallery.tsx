@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { createPortal } from 'react-dom';
-import type { Slide } from '@/lib/data';
+import type { Project } from '@/lib/data';
 import { useScroll } from './ScrollProvider';
 
 interface GalleryProps {
-  slides: Slide[];
+  /** One or more projects. With several, tabs above the photos switch between them. */
+  projects: Project[];
   autoAdvanceMs: number;
   /** Short name for the set, e.g. "Completed sites" (toolbar + dialog label). */
   title: string;
@@ -22,7 +23,10 @@ const isNarrow = () => typeof window !== 'undefined' && window.matchMedia('(max-
  * the open panel shows the photo full screen.
  * Mobile: a swipeable strip of tall cards; tapping one opens it full screen.
  */
-export default function Gallery({ slides, autoAdvanceMs, title }: GalleryProps) {
+export default function Gallery({ projects, autoAdvanceMs, title }: GalleryProps) {
+  const [pi, setPi] = useState(0);
+  const project = projects[pi];
+  const slides = project.slides;
   const count = slides.length;
   const [active, setActive] = useState(0);
   const [viewer, setViewer] = useState<number | null>(null);
@@ -70,6 +74,14 @@ export default function Gallery({ slides, autoAdvanceMs, title }: GalleryProps) 
     setStripIdx(Math.max(0, Math.min(count - 1, Math.round(s.scrollLeft / w))));
   };
 
+  const showProject = (i: number) => {
+    if (i === pi) return;
+    setPi(i);
+    setActive(0);
+    setStripIdx(0);
+    stripRef.current?.scrollTo({ left: 0 });
+  };
+
   // ----- full-screen viewer -----
   const open = (i: number) => setViewer(i);
   const close = useCallback(() => setViewer(null), []);
@@ -99,9 +111,34 @@ export default function Gallery({ slides, autoAdvanceMs, title }: GalleryProps) 
 
   return (
     <div className="showcase" ref={rootRef}>
+      {projects.length > 1 && (
+        <div className="sc-tabs" role="tablist" aria-label={title}>
+          {projects.map((pr, i) => (
+            <button
+              key={pr.id}
+              type="button"
+              role="tab"
+              aria-selected={i === pi}
+              className={`sc-tab${i === pi ? ' is-on' : ''}`}
+              onClick={() => showProject(i)}
+            >
+              {pr.name} <span>{pad(pr.slides.length)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="sc-project" key={`head-${project.id}`}>
+        <div>
+          <div className="sc-meta">{project.meta}</div>
+          <h3 className="sc-project-name">{project.name}</h3>
+        </div>
+        {project.summary && <p className="sc-project-sum">{project.summary}</p>}
+      </div>
+
       <div className="sc-bar">
         <span className="sc-count">
-          {title} <b>{pad(count)}</b>
+          {projects.length > 1 ? 'Photos' : title} <b>{pad(count)}</b>
         </span>
         <span className="sc-hint sc-hint-desk">Hover to explore · click to enlarge</span>
         <span className="sc-hint sc-hint-mob">
@@ -111,6 +148,7 @@ export default function Gallery({ slides, autoAdvanceMs, title }: GalleryProps) 
 
       <div
         className="sc-panels"
+        key={`panels-${project.id}`}
         ref={stripRef}
         onScroll={onStripScroll}
         onMouseEnter={() => (hovering.current = true)}
@@ -163,7 +201,7 @@ export default function Gallery({ slides, autoAdvanceMs, title }: GalleryProps) 
           className="sc-viewer"
           role="dialog"
           aria-modal="true"
-          aria-label={`${title}: ${shown.label}`}
+          aria-label={`${project.name}: ${shown.label}`}
           data-lenis-prevent
           onClick={close}
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
