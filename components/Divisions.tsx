@@ -46,8 +46,7 @@ export function SiteWork() {
         <Gallery
           slides={SITE_SLIDES}
           autoAdvanceMs={5500}
-          defaultMeta="SITE PHOTO"
-          defaultLabel="Master Bedroom · Handover"
+          title="Completed sites"
         />
       </div>
     </section>
@@ -90,8 +89,7 @@ export function DesignConsultant() {
         <Gallery
           slides={DESIGN_SLIDES}
           autoAdvanceMs={5000}
-          defaultMeta="CONCEPT RENDER"
-          defaultLabel="Formal Living & Dining"
+          title="Design renders"
         />
       </div>
     </section>

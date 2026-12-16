@@ -9,16 +9,32 @@ export interface Service {
   name: string;
   icon: IconKey;
   desc: string;
+  /** Featured services get a large photo card in the bento grid. */
+  feature?: { image: string; alt: string; href: string; cta: string; tags: string[] };
 }
 
 export const SERVICES: Service[] = [
-  { num: '01', name: 'Interior Fit-Out',          icon: 'building', desc: 'Turnkey interiors built and finished to a single accountable standard.' },
+  { num: '01', name: 'Interior Fit-Out',          icon: 'building', desc: 'Turnkey interiors built and finished to a single accountable standard.',
+    feature: {
+      image: '/assets/site/03-living-tv.jpg',
+      alt: 'Living room with custom TV joinery, completed by Zinat Al Ruh in Dubai',
+      href: '#site-work',
+      cta: 'See completed sites',
+      tags: ['Residential', 'Commercial', 'Joinery', 'MEP coordination', 'Handover'],
+    } },
   { num: '02', name: 'Renovation & Finishing',    icon: 'tools',    desc: 'Refurbishment and finishing works that restore and elevate spaces.' },
   { num: '03', name: 'Glass & Aluminium',         icon: 'window',   desc: 'Façades, partitions, doors and glazing in clean modern lines.' },
   { num: '04', name: 'Flooring Works',            icon: 'hex',      desc: 'Tiling, stone, parquet and resilient floors laid level and lasting.' },
   { num: '05', name: 'Custom Interior Solutions', icon: 'bulb',     desc: 'Bespoke joinery, panelling and feature elements made to brief.' },
   { num: '06', name: 'Technical Coordination',    icon: 'gear',     desc: 'MEP, scheduling and trade coordination aligned by one team.' },
-  { num: '07', name: 'Design Consultation',       icon: 'compass',  desc: 'Space planning, 3D visualisation and material direction before build.' },
+  { num: '07', name: 'Design Consultation',       icon: 'compass',  desc: 'Space planning, 3D visualisation and material direction before build.',
+    feature: {
+      image: '/assets/design/04-formal-living.jpg',
+      alt: 'Photoreal 3D render of a villa formal living and dining room',
+      href: '#design-consultant',
+      cta: 'See design renders',
+      tags: ['Space planning', '3D visualisation', 'Material boards'],
+    } },
   { num: '08', name: 'Site Work Execution',       icon: 'crane',    desc: 'On-site delivery, supervision and final handover across the UAE.' },
 ];
 
@@ -38,25 +54,59 @@ export interface Slide {
   src: string;
   label: string;
   meta: string;
+  /** Descriptive alt text for search engines and screen readers. */
+  alt: string;
 }
 
 export const SITE_SLIDES: Slide[] = [
-  { src: '/assets/site/05-living-handover.jpg', label: 'Formal Living · Handover',     meta: 'COMPLETED SITE · DUBAI' },
-  { src: '/assets/site/06-dining-handover.jpg', label: 'Dining Lounge · Pre-Handover', meta: 'COMPLETED SITE · DUBAI' },
-  { src: '/assets/site/02-master-bedroom.jpg',  label: 'Master Bedroom · Furnished',   meta: 'RESIDENTIAL FIT-OUT' },
-  { src: '/assets/site/03-living-tv.jpg',       label: 'Living Room · Joinery',        meta: 'RESIDENTIAL FIT-OUT' },
-  { src: '/assets/site/01-bedroom-wardrobe.jpg',label: 'Bedroom · Custom Wardrobe',    meta: 'RESIDENTIAL FIT-OUT' },
-  { src: '/assets/site/04-kitchen-units.jpg',   label: 'Kitchen · Cabinetry',          meta: 'RESIDENTIAL FIT-OUT' },
+  { src: '/assets/site/05-living-handover.jpg', label: 'Formal Living · Handover',     meta: 'COMPLETED SITE · DUBAI', alt: 'Formal living room at handover after a full interior fit-out in Dubai' },
+  { src: '/assets/site/06-dining-handover.jpg', label: 'Dining Lounge · Pre-Handover', meta: 'COMPLETED SITE · DUBAI', alt: 'Dining lounge finished and ready for handover, Dubai fit-out project' },
+  { src: '/assets/site/02-master-bedroom.jpg',  label: 'Master Bedroom · Furnished',   meta: 'RESIDENTIAL FIT-OUT',    alt: 'Furnished master bedroom with panelled headboard wall, residential fit-out in Dubai' },
+  { src: '/assets/site/03-living-tv.jpg',       label: 'Living Room · Joinery',        meta: 'RESIDENTIAL FIT-OUT',    alt: 'Living room with custom TV joinery unit, residential fit-out in Dubai' },
+  { src: '/assets/site/01-bedroom-wardrobe.jpg',label: 'Bedroom · Custom Wardrobe',    meta: 'RESIDENTIAL FIT-OUT',    alt: 'Bedroom with a built-in custom wardrobe, joinery by Zinat Al Ruh' },
+  { src: '/assets/site/04-kitchen-units.jpg',   label: 'Kitchen · Cabinetry',          meta: 'RESIDENTIAL FIT-OUT',    alt: 'Fitted kitchen cabinetry installed in a Dubai apartment' },
 ];
 
 export const DESIGN_SLIDES: Slide[] = [
-  { src: '/assets/design/04-formal-living.jpg',  label: 'Formal Living & Dining',   meta: 'CONCEPT RENDER · VILLA' },
-  { src: '/assets/design/05-living-dining.jpg',  label: 'Living & Dining Area',     meta: 'CONCEPT RENDER · VILLA' },
-  { src: '/assets/design/07-stair.jpg',          label: 'Double-Height Stair',      meta: 'CONCEPT RENDER · VILLA' },
-  { src: '/assets/design/03-entrance.jpg',       label: 'Entrance Foyer',           meta: 'CONCEPT RENDER · VILLA' },
-  { src: '/assets/design/06-office-library.jpg', label: 'Home Office & Library',    meta: 'CONCEPT RENDER · VILLA' },
-  { src: '/assets/design/02-bathroom-marble.jpg',label: 'Master Bathroom · Marble', meta: 'CONCEPT RENDER · VILLA' },
-  { src: '/assets/design/01-master-bathroom.jpg',label: 'Guest Bathroom · Stone',   meta: 'CONCEPT RENDER · VILLA' },
+  { src: '/assets/design/04-formal-living.jpg',  label: 'Formal Living & Dining',   meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a villa formal living and dining room' },
+  { src: '/assets/design/05-living-dining.jpg',  label: 'Living & Dining Area',     meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of an open-plan villa living and dining area' },
+  { src: '/assets/design/07-stair.jpg',          label: 'Double-Height Stair',      meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a double-height villa staircase' },
+  { src: '/assets/design/03-entrance.jpg',       label: 'Entrance Foyer',           meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a villa entrance foyer' },
+  { src: '/assets/design/06-office-library.jpg', label: 'Home Office & Library',    meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a home office and library with built-in shelving' },
+  { src: '/assets/design/02-bathroom-marble.jpg',label: 'Master Bathroom · Marble', meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a marble master bathroom' },
+  { src: '/assets/design/01-master-bathroom.jpg',label: 'Guest Bathroom · Stone',   meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a stone-finished guest bathroom' },
+];
+
+// ===== FAQ =====
+// Shown on the page and reused for the FAQPage structured data, so the two always match.
+// Answers only restate what the site already says (no prices or timelines).
+export interface Faq { q: string; a: string }
+
+export const FAQS: Faq[] = [
+  {
+    q: 'What services does Zinat Al Ruh offer?',
+    a: 'We provide interior fit-out, renovation and finishing, glass and aluminium works, flooring, custom joinery and interior solutions, technical and MEP coordination, design consultation and site work execution, all managed by one team.',
+  },
+  {
+    q: 'Which areas of the UAE do you cover?',
+    a: 'Our office is in Deira, Dubai, and we take on projects across all seven emirates: Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain.',
+  },
+  {
+    q: 'Do you offer a free site visit?',
+    a: 'Yes. We offer a complimentary site visit anywhere in the UAE. We assess the space, prepare an indicative budget and give you a clear delivery plan, with no obligation.',
+  },
+  {
+    q: 'What types of projects do you take on?',
+    a: 'Residential, commercial, retail and hospitality interiors, from renovation and finishing works to full turnkey fit-outs.',
+  },
+  {
+    q: 'Can you handle both the design and the build?',
+    a: 'Yes. Our design consultation covers space planning, material direction, mood boards and photoreal 3D visualisation. Our site team then carries out the work, so you have one accountable partner from the first site visit to final handover.',
+  },
+  {
+    q: 'How do I start a project with you?',
+    a: 'Send an enquiry through the form on this page, message us on WhatsApp, call +971 58 525 8199 or email sales@zinatalruh.com. We will arrange a site visit and take it from there.',
+  },
 ];
 
 // ===== Tweaks (accent / atmosphere / finish) =====

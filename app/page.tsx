@@ -9,6 +9,7 @@ import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import { SiteWork, DesignConsultant } from '@/components/Divisions';
 import About from '@/components/About';
+import Faq from '@/components/Faq';
 import Enquiry from '@/components/Enquiry';
 import Contact from '@/components/Contact';
 import TweaksPanel from '@/components/TweaksPanel';
@@ -31,6 +32,7 @@ export default function Page() {
         <SiteWork />
         <DesignConsultant />
         <About />
+        <Faq />
         <Enquiry />
         <Contact />
       </main>

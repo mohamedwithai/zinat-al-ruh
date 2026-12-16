@@ -1,72 +1,117 @@
 'use client';
 
-import { useEffect } from 'react';
-import { Reveal } from './Reveal';
+import Image from 'next/image';
+import { Reveal, RevealLine } from './Reveal';
 import { SERVICES, ICONS } from '@/lib/data';
 
-export default function Services() {
-  // cursor-following glow + subtle 3D tilt on every card (ported from main.js)
-  useEffect(() => {
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.services-grid .glass-card'));
-    const onMove = (e: MouseEvent) => {
-      cards.forEach((c) => {
-        const r = c.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        const dx = e.clientX - cx;
-        const dy = e.clientY - cy;
-        c.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-        c.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-        const dist = Math.hypot(dx / r.width, dy / r.height);
-        c.style.setProperty('--glow', Math.max(0, 1 - dist / 1.5).toFixed(3));
-        c.style.setProperty('--angle', (Math.atan2(dy, dx) * 180) / Math.PI + 90 + 'deg');
-        if (dist < 0.7) {
-          const rx = (dy / r.height) * -10;
-          const ry = (dx / r.width) * 12;
-          c.style.transform = `perspective(900px) translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        } else {
-          c.style.transform = '';
-        }
-      });
-    };
-    const onLeave = () => cards.forEach((c) => {
-      c.style.setProperty('--glow', '0');
-      c.style.transform = '';
-    });
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseleave', onLeave);
-    return () => {
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseleave', onLeave);
-    };
-  }, []);
+const SECTORS = ['Residential', 'Commercial', 'Retail', 'Hospitality'];
 
+// Featured services (with a photo) lead the grid, so on desktop they take the
+// large cells: Interior Fit-Out 2x2, Design Consultation 2x1, the rest 1x1.
+const ORDERED = [...SERVICES].sort((a, b) => Number(!!b.feature) - Number(!!a.feature));
+
+/** Cursor-following light on each card (sets --mx / --my for the CSS glow). */
+function trackGlow(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+  el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+}
+
+export default function Services() {
   return (
     <section id="services" className="section" data-section="services">
       <div className="max-w-[1500px] w-full mx-auto">
-        <div className="sec-head max-w-[920px]">
-          <Reveal as="h2" className="eyebrow">OUR SERVICES</Reveal>
-          <Reveal as="p" className="sec-lead mt-7 max-w-2xl" delay={0.08}>
-            Zinat Al Ruh brings design understanding, technical coordination and site execution
-            together — delivering residential, commercial, retail and hospitality interiors with
-            clean finishing and reliable supervision.
-          </Reveal>
+        <div className="svc-head">
+          <div>
+            <Reveal className="eyebrow">OUR SERVICES</Reveal>
+            <h2 className="svc-h2 font-display">
+              <RevealLine>Interior fit-out &amp;</RevealLine>{' '}
+              <RevealLine>technical services</RevealLine>{' '}
+              <RevealLine>
+                in <em>Dubai</em>
+              </RevealLine>
+            </h2>
+          </div>
+          <div className="svc-head-side">
+            <Reveal as="p" className="sec-lead" delay={0.08}>
+              Zinat Al Ruh brings design understanding, technical coordination and site execution
+              together, delivering residential, commercial, retail and hospitality interiors with
+              clean finishing and reliable supervision.
+            </Reveal>
+            <Reveal as="ul" className="svc-sectors" delay={0.12}>
+              {SECTORS.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </Reveal>
+          </div>
         </div>
 
-        <div className="services-grid mt-12">
-          {SERVICES.map((s, i) => (
-            <div key={s.num} className="glass-card" style={{ ['--i' as string]: i }}>
-              <div className="glow" />
-              <div className="num">{s.num}</div>
-              <div className="icon" dangerouslySetInnerHTML={{ __html: ICONS[s.icon] }} />
-              <div className="svc-foot">
-                <h3 className="title">{s.name}</h3>
-                <div className="underline" />
-                <div className="svc-desc">{s.desc}</div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ul className="bento">
+          {ORDERED.map((s, i) => {
+            const f = s.feature;
+            return (
+              <Reveal
+                as="li"
+                key={s.num}
+                delay={Math.min(i, 6) * 0.05}
+                className={`bento-card${f ? ' is-feature' : ''}${i === 0 ? ' is-hero' : ''}`}
+              >
+                <article className="bento-inner" onPointerMove={trackGlow}>
+                  {f && (
+                    <div className="bento-media">
+                      <Image
+                        src={f.image}
+                        alt={f.alt}
+                        fill
+                        sizes="(max-width: 700px) 92vw, (max-width: 1100px) 92vw, 50vw"
+                        style={{ objectFit: 'cover' }}
+                      />
+                    </div>
+                  )}
+                  <span className="bento-glow" aria-hidden="true" />
+
+                  <div className="bento-top">
+                    <span className="bento-num">{s.num}</span>
+                    {!f && (
+                      <span
+                        className="bento-icon"
+                        aria-hidden="true"
+                        dangerouslySetInnerHTML={{ __html: ICONS[s.icon] }}
+                      />
+                    )}
+                  </div>
+
+                  <div className="bento-body">
+                    <h3 className="bento-title">{s.name}</h3>
+                    <p className="bento-desc">{s.desc}</p>
+                    {f && (
+                      <>
+                        <ul className="bento-tags">
+                          {f.tags.map((t) => (
+                            <li key={t}>{t}</li>
+                          ))}
+                        </ul>
+                        <a href={f.href} className="bento-link">
+                          {f.cta} <span aria-hidden="true">→</span>
+                        </a>
+                      </>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </ul>
+
+        <Reveal className="svc-cta">
+          <p>
+            Not sure which service you need? <span>We&apos;ll assess the space with you on site.</span>
+          </p>
+          <a href="#enquiry" className="cta-btn solid">
+            Book a free site visit <span className="arrow" />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

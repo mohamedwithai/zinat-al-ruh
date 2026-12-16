@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Bodoni_Moda, Manrope } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
+import { SERVICES, FAQS } from '@/lib/data';
 
 const bodoni = Bodoni_Moda({
   subsets: ['latin'],
@@ -21,9 +22,11 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://zinatalruh.com'),
-  title: 'Zinat Al Ruh Technical Services LLC | Premium Interior Fit-Out, Dubai UAE',
+  // ~60 chars so it is not cut off in search results; main keyword first.
+  title: 'Interior Fit-Out & Renovation Company in Dubai | Zinat Al Ruh',
+  // ~155 chars: what we do, where, and a reason to click.
   description:
-    'Zinat Al Ruh Technical Services LLC — Dubai-based interior fit-out, design consultancy and technical services for residential, commercial, retail and hospitality projects across the UAE. Design. Build. Supervise. Deliver.',
+    'Interior fit-out, renovation and design consultation in Dubai for homes, offices, retail and hospitality across the UAE. Book a free site visit today.',
   keywords:
     'interior fit-out Dubai, fit-out contractor UAE, luxury interior contractor Dubai, renovation Deira, glass and aluminium UAE, flooring works Dubai, design consultant Dubai, technical services LLC, site work contractor UAE, Zinat Al Ruh',
   authors: [{ name: 'Zinat Al Ruh Technical Services LLC' }],
@@ -66,33 +69,99 @@ export const viewport: Viewport = {
 
 const GA_MEASUREMENT_ID = 'G-L8RYJ29T70';
 
+const SITE = 'https://zinatalruh.com/';
+const ORG_ID = `${SITE}#business`;
+
+// One connected graph: the business, the website, the page and its FAQ.
+// Everything here is also visible on the page (Google requires that).
 const JSON_LD = {
   '@context': 'https://schema.org',
-  '@type': 'GeneralContractor',
-  name: 'Zinat Al Ruh Technical Services LLC',
-  url: 'https://zinatalruh.com/',
-  logo: 'https://zinatalruh.com/assets/logo-color.png',
-  telephone: '+971-58-525-8199',
-  email: 'sales@zinatalruh.com',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Deira',
-    addressLocality: 'Dubai',
-    addressCountry: 'AE',
-  },
-  areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'],
-  priceRange: '$$$$',
-  description:
-    'Dubai-based interior fit-out and technical services company delivering high-quality residential, commercial, retail, and hospitality projects across the UAE.',
-  serviceType: [
-    'Interior Fit-Out',
-    'Renovation & Finishing',
-    'Glass & Aluminium',
-    'Flooring Works',
-    'Custom Interior Solutions',
-    'Technical Coordination',
-    'Site Work',
-    'Design Consultant',
+  '@graph': [
+    {
+      '@type': 'GeneralContractor',
+      '@id': ORG_ID,
+      name: 'Zinat Al Ruh Technical Services LLC',
+      alternateName: 'Zinat Al Ruh',
+      url: SITE,
+      logo: `${SITE}assets/logo-color.png`,
+      image: `${SITE}assets/og.jpg`,
+      telephone: '+971-58-525-8199',
+      email: 'sales@zinatalruh.com',
+      description:
+        'Dubai-based interior fit-out and technical services company delivering residential, commercial, retail and hospitality projects across the UAE.',
+      slogan: 'Design. Build. Supervise. Deliver.',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Deira',
+        addressLocality: 'Dubai',
+        addressRegion: 'Dubai',
+        addressCountry: 'AE',
+      },
+      areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'].map(
+        (name) => ({ '@type': 'AdministrativeArea', name })
+      ),
+      priceRange: '$$$$',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+971-58-525-8199',
+        email: 'sales@zinatalruh.com',
+        contactType: 'sales',
+        areaServed: 'AE',
+        availableLanguage: ['English'],
+      },
+      sameAs: [
+        'https://www.instagram.com/zinat_alruh',
+        'https://www.linkedin.com/company/zinatalruh/',
+      ],
+      employee: {
+        '@type': 'Person',
+        name: 'Ameer Ali',
+        jobTitle: 'Operations Manager',
+        image: `${SITE}assets/team/ameer-ali.jpg`,
+      },
+      knowsAbout: ['Interior fit-out', 'Renovation', 'Joinery', 'MEP coordination', 'Interior design', '3D visualisation'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Interior fit-out and technical services',
+        itemListElement: SERVICES.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: s.name,
+            description: s.desc,
+            areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+            provider: { '@id': ORG_ID },
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}#website`,
+      url: SITE,
+      name: 'Zinat Al Ruh',
+      inLanguage: 'en-AE',
+      publisher: { '@id': ORG_ID },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE}#webpage`,
+      url: SITE,
+      name: 'Interior Fit-Out & Renovation Company in Dubai | Zinat Al Ruh',
+      isPartOf: { '@id': `${SITE}#website` },
+      about: { '@id': ORG_ID },
+      primaryImageOfPage: `${SITE}assets/og.jpg`,
+      inLanguage: 'en-AE',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE}#faq`,
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
   ],
 };
 

@@ -75,20 +75,24 @@ export function RevealLine({
   delay?: number;
   immediate?: boolean;
 }) {
+  // Watch the mask, not the line inside it: the line starts pushed fully below
+  // the mask's clipped area, so the browser never reports it as in view and a
+  // heading watched that way would stay hidden for good.
   const animateProps = immediate
-    ? { animate: { y: '0%' } }
-    : { whileInView: { y: '0%' }, viewport: { once: true, margin: '0px 0px -8% 0px' } };
+    ? { animate: 'show' as const }
+    : { whileInView: 'show' as const, viewport: { once: true, margin: '0px 0px -8% 0px' } };
   return (
-    <span className="reveal-mask">
+    <motion.span className="reveal-mask" initial="hidden" {...animateProps}>
       <motion.span
         className={className}
         style={{ display: 'inline-block' }}
-        initial={{ y: '110%' }}
-        transition={{ duration: 1.2, ease: EASE, delay }}
-        {...animateProps}
+        variants={{
+          hidden: { y: '110%' },
+          show: { y: '0%', transition: { duration: 1.2, ease: EASE, delay } },
+        }}
       >
         {children}
       </motion.span>
-    </span>
+    </motion.span>
   );
 }
