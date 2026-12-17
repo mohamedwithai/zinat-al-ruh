@@ -92,6 +92,8 @@ export interface Project {
   location: string;
   summary: string;
   slides: Slide[];
+  /** The client, when the work was done for another company (shown as "Client: …"). */
+  client?: string;
   /** A project film, shown in place of the photos. The first slide is its cover. */
   film?: { src: string; /** ISO 8601 duration, e.g. PT43S. */ duration: string; /** Shown to visitors, e.g. 0:43. */ length: string; uploadDate: string };
 }
@@ -183,7 +185,8 @@ export const PROJECTS: Project[] = [
     id: 'apartment-3d',
     name: 'Private Apartment',
     category: '3D visualisation service',
-    location: 'For 7 Elements Interiors',
+    location: '3D visualisation',
+    client: '7 Elements Interiors',
     summary: 'Photoreal 3D renders of a private apartment, produced for 7 Elements Interiors: living, kitchen and dining, entrance and bathroom.',
     slides: APARTMENT_SLIDES,
   },
@@ -192,6 +195,8 @@ export const PROJECTS: Project[] = [
 /** Projects shown as 3D renders rather than site photographs. */
 const RENDER_PROJECTS = ['villa-concept', 'private-villa', 'apartment-3d'];
 export const isRenderProject = (p: Project) => RENDER_PROJECTS.includes(p.id);
+/** The short line under a project name: the client if there is one, else the location. */
+export const projectPlace = (p: Project) => (p.client ? `Client: ${p.client}` : p.location);
 
 // ===== FAQ =====
 // Shown on the page and reused for the FAQPage structured data, so the two always match.

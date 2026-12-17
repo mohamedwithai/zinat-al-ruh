@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import ProjectGallery from '@/components/ProjectGallery';
 import ProjectFilm from '@/components/ProjectFilm';
-import { isRenderProject } from '@/lib/data';
+import { isRenderProject, projectPlace } from '@/lib/data';
 import { Breadcrumbs, CtaBand, CtaButtons, JsonLd, ProjectCard, Facts } from '@/components/sp';
 import { PROJECT_PAGES, coverOf, projectFor, projectPageBySlug, serviceBySlug } from '@/lib/pages';
 import { ORG_ID, abs, breadcrumbLd, BUSINESS_NAME, CONTENT_UPDATED, CONTENT_UPDATED_LABEL } from '@/lib/seo';
@@ -99,7 +99,7 @@ export default async function ProjectPageRoute({ params }: Params) {
           <div className="sp-proj-head">
             <div>
               <div className="wk-kicker">
-                <span className="wk-dot" /> {project.category} · {project.location}
+                <span className="wk-dot" /> {project.category} · {projectPlace(project)}
               </div>
               <h1 className="sp-h1 font-display">{page.title}</h1>
               <p className="sp-lead">{page.lead}</p>
@@ -138,7 +138,7 @@ export default async function ProjectPageRoute({ params }: Params) {
         items={[
           { k: 'Project', v: project.name },
           { k: 'Type', v: project.category },
-          { k: 'Location', v: project.location },
+          project.client ? { k: 'Client', v: project.client } : { k: 'Location', v: project.location },
           { k: 'Delivered by', v: BUSINESS_NAME },
           {
             k: 'Services',

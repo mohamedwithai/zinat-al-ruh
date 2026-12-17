@@ -30,7 +30,7 @@ export function GET() {
     '',
     ...PROJECT_PAGES.map((p) => {
       const pr = projectFor(p);
-      return `- [${pr.name}](${abs(`/projects/${p.slug}/`)}) (${pr.category}, ${pr.location}): ${p.lead}`;
+      return `- [${pr.name}](${abs(`/projects/${p.slug}/`)}) (${pr.category}, ${pr.client ? `client: ${pr.client}` : pr.location}): ${p.lead}`;
     }),
     '',
     '## Frequently asked questions',

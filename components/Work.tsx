@@ -6,7 +6,7 @@ import { Reveal, RevealLine } from './Reveal';
 import PhotoViewer from './PhotoViewer';
 import ProjectFilm from './ProjectFilm';
 import { projectPageById } from '@/lib/pages';
-import { PROJECTS, isRenderProject } from '@/lib/data';
+import { PROJECTS, isRenderProject, projectPlace } from '@/lib/data';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -136,7 +136,7 @@ export default function Work() {
                 <h3 className="wk-title font-display">{project.name}</h3>
               </div>
               <div className="wk-loc">
-                {project.location} · {project.film ? `${project.film.length} film` : `${project.slides.length} views`}
+                {projectPlace(project)} · {project.film ? `${project.film.length} film` : `${project.slides.length} views`}
               </div>
             </div>
 
