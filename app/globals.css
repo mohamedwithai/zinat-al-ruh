@@ -1220,9 +1220,9 @@
 /* ============================================================
    MOBILE AUDIT FIXES
    ============================================================ */
-/* Work: collections become an equal 3-up segmented grid that always fits */
+/* Work: collections become an equal 2-up segmented grid that always fits */
 @media (max-width: 1023px) {
-  .wk-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; margin: 0; padding: 0; }
+  .wk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow: visible; margin: 0; padding: 0; }
   .wk-item { width: 100%; height: 100%; grid-template-columns: 1fr; align-content: start; gap: 6px; padding: 14px 14px 16px; }
   .wk-item-name { white-space: normal; }
 }

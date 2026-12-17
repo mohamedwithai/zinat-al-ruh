@@ -324,7 +324,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Client presentation support',
     ],
     image: { src: '/assets/design/04-formal-living.webp', alt: 'Photoreal 3D render of a villa formal living and dining room by Zinat Al Ruh' },
-    projects: ['villa-design-3d-visualisation'],
+    projects: ['private-villa-dubai-3d-visualisation', 'villa-design-3d-visualisation'],
     faqs: [
       {
         q: 'What do I get from a design consultation?',
@@ -452,6 +452,30 @@ export const PROJECT_PAGES: ProjectPage[] = [
     ],
     services: ['interior-design-consultation-dubai', 'custom-joinery-dubai', 'interior-fit-out-dubai'],
     topic: 'villa interior design and 3D visualisation',
+  },
+
+  {
+    slug: 'private-villa-dubai-3d-visualisation',
+    projectId: 'private-villa',
+    title: 'Private villa in Dubai: design and 3D visualisation',
+    metaTitle: 'Private Villa Design & 3D Renders, Dubai | Zinat Al Ruh',
+    metaDescription:
+      'Design consultation and photoreal 3D renders for a private villa in Dubai: living room, dining, double-height entrance, majlis and kitchen.',
+    lead: 'Interior design and photoreal 3D renders for a private villa in Dubai, from the double-height entrance to the kitchen.',
+    body: [
+      'For this private villa in Dubai, we planned and rendered the main living spaces so the client could see the finished interior before any work began on site.',
+      'The renders show a living room with a curved sofa and a dark marble TV wall, a dining room under a sculptural chandelier, a double-height entrance hall with a glass stair and timber slat wall, a majlis with a lit library wall, and a kitchen with a stone island and brass shelving.',
+    ],
+    scope: [
+      'Design consultation',
+      'Photoreal 3D visualisation',
+      'Material and finish direction',
+      'Ceiling and lighting design',
+      'Living, dining and majlis',
+      'Entrance hall and kitchen',
+    ],
+    services: ['interior-design-consultation-dubai', 'custom-joinery-dubai', 'interior-fit-out-dubai'],
+    topic: 'a villa design like your private villa project',
   },
 ];
 

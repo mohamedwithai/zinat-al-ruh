@@ -114,6 +114,15 @@ export const RESIDENTIAL_SLIDES: Slide[] = bySrc([
 /** Design renders, opening with the open-plan living and dining view. */
 export const VILLA_SLIDES: Slide[] = [1, 2, 3, 0, 4, 5, 6].map((i) => DESIGN_SLIDES[i]);
 
+/** Private villa, Dubai: design consultation and 3D renders. */
+export const PRIVATE_VILLA_SLIDES: Slide[] = [
+  { src: '/assets/design/08-villa-living.webp',        label: 'Living Room',          meta: 'PRIVATE VILLA · DUBAI', alt: '3D render of a private villa living room in Dubai with a curved sofa, marble TV wall and cove-lit ceiling' },
+  { src: '/assets/design/09-villa-dining.webp',        label: 'Dining Room',          meta: 'PRIVATE VILLA · DUBAI', alt: '3D render of a villa dining room with a sculptural chandelier and dark marble fins, private villa in Dubai' },
+  { src: '/assets/design/10-villa-entrance-hall.webp', label: 'Double-Height Entrance', meta: 'PRIVATE VILLA · DUBAI', alt: '3D render of a double-height villa entrance hall with a glass stair, timber slat wall and marble floor' },
+  { src: '/assets/design/11-villa-majlis.webp',        label: 'Majlis & Library Wall', meta: 'PRIVATE VILLA · DUBAI', alt: '3D render of a villa majlis sitting room with a lit library shelving wall and garden views' },
+  { src: '/assets/design/12-villa-kitchen.webp',       label: 'Kitchen & Island',     meta: 'PRIVATE VILLA · DUBAI', alt: '3D render of a villa kitchen with a stone island, brass shelving and glass display cabinets' },
+];
+
 export const PROJECTS: Project[] = [
   {
     id: 'oud-metha',
@@ -138,6 +147,14 @@ export const PROJECTS: Project[] = [
     location: '3D visualisation',
     summary: 'Photoreal concept renders of a full villa interior, from the entrance foyer to the bathrooms.',
     slides: VILLA_SLIDES,
+  },
+  {
+    id: 'private-villa',
+    name: 'Private Villa, Dubai',
+    category: 'Design consultation & 3D visuals',
+    location: 'Dubai',
+    summary: 'Interior design and photoreal 3D renders for a private villa: living, dining, entrance, majlis and kitchen.',
+    slides: PRIVATE_VILLA_SLIDES,
   },
 ];
 
