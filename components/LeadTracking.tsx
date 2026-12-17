@@ -20,6 +20,11 @@ export default function LeadTracking() {
         return;
       }
       const href = a.getAttribute('href') || '';
+      if (href.includes('instagram.com')) {
+        const where = (a.closest('[data-section]') as HTMLElement | null)?.dataset.section || 'page';
+        track('instagram_click', { location: where });
+        return;
+      }
       const method = href.startsWith('https://wa.me')
         ? 'whatsapp'
         : href.startsWith('tel:')

@@ -9,6 +9,7 @@ import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import Divisions from '@/components/Divisions';
 import Work from '@/components/Work';
+import Instagram from '@/components/Instagram';
 import About from '@/components/About';
 import Faq from '@/components/Faq';
 import Enquiry from '@/components/Enquiry';
@@ -34,6 +35,7 @@ export default function Page() {
         <Services />
         <Divisions />
         <Work />
+        <Instagram />
         <About />
         <Faq />
         <Enquiry />

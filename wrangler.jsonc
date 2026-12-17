@@ -1,8 +1,17 @@
 {
   "name": "zinat-al-ruh",
   "compatibility_date": "2026-09-20",
+  // Static files in ./out are served directly. The Worker only runs for paths
+  // with no matching file: /api/instagram, and the 404 fallback.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
+  },
+  "vars": {
+    // Behold JSON feed ID (the part after https://feeds.behold.so/).
+    // Empty = the Instagram section stays hidden on the website.
+    "BEHOLD_FEED_ID": ""
   }
 }
