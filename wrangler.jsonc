@@ -12,6 +12,6 @@
   "vars": {
     // Behold JSON feed ID (the part after https://feeds.behold.so/).
     // Empty = the Instagram section stays hidden on the website.
-    "BEHOLD_FEED_ID": ""
+    "BEHOLD_FEED_ID": "cS2xP8y7EyuEe3luZ0o9"
   }
 }

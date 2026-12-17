@@ -66,7 +66,10 @@ export function shapePosts(posts) {
         p.thumbnailUrl ||
         (p.mediaType === 'VIDEO' ? null : p.mediaUrl) ||
         null;
-      const caption = String(p.prunedCaption || p.caption || '').replace(/\s+/g, ' ').trim();
+      const caption = String(p.prunedCaption || p.caption || '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/^@?zinat_alruh\s+/i, ''); // some captions start with the account name
       return {
         id: String(p.id || ''),
         url: typeof p.permalink === 'string' && p.permalink.startsWith('https://www.instagram.com/') ? p.permalink : '',
