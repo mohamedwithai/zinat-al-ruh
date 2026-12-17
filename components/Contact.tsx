@@ -168,6 +168,18 @@ export default function Contact() {
               Instagram
             </a>
             <a
+              href="https://www.facebook.com/zinatalruh"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+              Facebook
+            </a>
+            <a
               href="https://www.linkedin.com/company/zinatalruh/posts/?feedView=all"
               target="_blank"
               rel="noopener"

@@ -113,9 +113,12 @@ const JSON_LD = {
         areaServed: 'AE',
         availableLanguage: ['English'],
       },
+      // Google Business Profile listing, so Google ties the site to the Maps entry.
+      hasMap: 'https://share.google/1wCTLQanYkYYGsnXd',
       sameAs: [
         'https://www.instagram.com/zinat_alruh',
         'https://www.linkedin.com/company/zinatalruh/',
+        'https://www.facebook.com/zinatalruh',
       ],
       employee: {
         '@type': 'Person',
