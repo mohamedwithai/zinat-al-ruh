@@ -9,8 +9,8 @@ export const BUSINESS_NAME = 'Zinat Al Ruh Technical Services LLC';
 export const OFFICE = 'Deira, Dubai, United Arab Emirates';
 export const EMIRATES = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'];
 /** When the page content was last reviewed. Shown on pages and used as dateModified; update it when content changes. */
-export const CONTENT_UPDATED = '2026-12-17';
-export const CONTENT_UPDATED_LABEL = '17 December 2026';
+export const CONTENT_UPDATED = '2026-12-18';
+export const CONTENT_UPDATED_LABEL = '18 December 2026';
 
 /** Absolute URL for a site path such as "/services/" or "/assets/og.jpg". */
 export const abs = (path: string) => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;

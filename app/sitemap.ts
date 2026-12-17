@@ -4,6 +4,7 @@ import type { MetadataRoute } from 'next';
 import { PROJECTS } from '@/lib/data';
 import { PROJECT_PAGES, SERVICE_PAGES, projectFor } from '@/lib/pages';
 import { CONTENT_UPDATED, abs } from '@/lib/seo';
+import { AREA_PAGES, COST_GUIDE } from '@/lib/guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date(CONTENT_UPDATED);
@@ -32,6 +33,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
       images: [abs(s.image.src)],
+    })),
+    {
+      url: abs(`/guides/${COST_GUIDE.slug}/`),
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      images: [abs('/assets/video/jvt-office-renovation-poster.webp')],
+    },
+    ...AREA_PAGES.map((a) => ({
+      url: abs(`/areas/${a.slug}/`),
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+      images: [abs(a.image.src)],
     })),
     ...PROJECT_PAGES.map((p) => ({
       url: abs(`/projects/${p.slug}/`),

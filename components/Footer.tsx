@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { SERVICE_PAGES } from '@/lib/pages';
+import { AREA_PAGES, COST_GUIDE } from '@/lib/guides';
 
 /**
  * Site footer, shared by the home page and the service and project pages.
@@ -16,6 +17,19 @@ export default function Footer() {
               <a href={`/services/${s.slug}/`}>{s.name}</a>
             </li>
           ))}
+        </ul>
+      </nav>
+      <nav className="footer-links" aria-label="Office fit-out by area">
+        <span className="footer-links-h">Office fit-out</span>
+        <ul>
+          {AREA_PAGES.map((a) => (
+            <li key={a.slug}>
+              <a href={`/areas/${a.slug}/`}>{a.area}</a>
+            </li>
+          ))}
+          <li>
+            <a href={`/guides/${COST_GUIDE.slug}/`}>Cost guide</a>
+          </li>
         </ul>
       </nav>
       <footer className="footer-bar">
