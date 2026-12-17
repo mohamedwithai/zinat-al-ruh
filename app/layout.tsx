@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Bodoni_Moda, Manrope } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
-import { SERVICES, FAQS } from '@/lib/data';
+import { SERVICES } from '@/lib/data';
+import { serviceByNum } from '@/lib/pages';
 
 const bodoni = Bodoni_Moda({
   subsets: ['latin'],
@@ -31,7 +32,6 @@ export const metadata: Metadata = {
     'interior fit-out Dubai, fit-out contractor UAE, luxury interior contractor Dubai, renovation Deira, glass and aluminium UAE, flooring works Dubai, design consultant Dubai, technical services LLC, site work contractor UAE, Zinat Al Ruh',
   authors: [{ name: 'Zinat Al Ruh Technical Services LLC' }],
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
-  alternates: { canonical: 'https://zinatalruh.com/' },
   // Favicon + apple-touch icons are provided by the app/icon.png and
   // app/apple-icon.png file conventions (auto-wired by Next.js).
   openGraph: {
@@ -76,7 +76,8 @@ const GA_MEASUREMENT_ID = 'G-L8RYJ29T70';
 const SITE = 'https://zinatalruh.com/';
 const ORG_ID = `${SITE}#business`;
 
-// One connected graph: the business, the website, the page and its FAQ.
+// Site-wide graph: the business and the website. Each page adds its own
+// WebPage (and FAQPage where it shows FAQs) that points back to these ids.
 // Everything here is also visible on the page (Google requires that).
 const JSON_LD = {
   '@context': 'https://schema.org',
@@ -136,6 +137,7 @@ const JSON_LD = {
             '@type': 'Service',
             name: s.name,
             description: s.desc,
+            url: `${SITE}services/${serviceByNum(s.num)?.slug}/`,
             areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
             provider: { '@id': ORG_ID },
           },
@@ -149,25 +151,6 @@ const JSON_LD = {
       name: 'Zinat Al Ruh',
       inLanguage: 'en-AE',
       publisher: { '@id': ORG_ID },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${SITE}#webpage`,
-      url: SITE,
-      name: 'Interior Fit-Out & Renovation Company in Dubai | Zinat Al Ruh',
-      isPartOf: { '@id': `${SITE}#website` },
-      about: { '@id': ORG_ID },
-      primaryImageOfPage: `${SITE}assets/og.jpg`,
-      inLanguage: 'en-AE',
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${SITE}#faq`,
-      mainEntity: FAQS.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
     },
   ],
 };

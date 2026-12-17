@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Reveal, RevealLine } from './Reveal';
 import { SERVICES, ICONS } from '@/lib/data';
+import { serviceByNum } from '@/lib/pages';
 
 const SECTORS = ['Residential', 'Commercial', 'Retail', 'Hospitality'];
 
@@ -95,7 +96,17 @@ export default function Services() {
                         <a href={f.href} data-collection={f.collection} className="bento-link">
                           {f.cta} <span aria-hidden="true">→</span>
                         </a>
+                        {serviceByNum(s.num) && (
+                          <a href={`/services/${serviceByNum(s.num)!.slug}/`} className="bento-link bento-more">
+                            Service details <span aria-hidden="true">→</span>
+                          </a>
+                        )}
                       </>
+                    )}
+                    {!f && serviceByNum(s.num) && (
+                      <a href={`/services/${serviceByNum(s.num)!.slug}/`} className="bento-link bento-more">
+                        Learn more <span aria-hidden="true">→</span>
+                      </a>
                     )}
                   </div>
                 </article>
@@ -108,9 +119,14 @@ export default function Services() {
           <p>
             Not sure which service you need? <span>We&apos;ll assess the space with you on site.</span>
           </p>
-          <a href="#enquiry" className="cta-btn solid">
-            Book a free site visit <span className="arrow" />
-          </a>
+          <div className="cta-row">
+            <a href="/services/" className="cta-btn">
+              All services <span className="arrow" />
+            </a>
+            <a href="#enquiry" className="cta-btn solid">
+              Book a free site visit <span className="arrow" />
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>

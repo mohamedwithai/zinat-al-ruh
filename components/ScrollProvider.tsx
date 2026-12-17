@@ -81,8 +81,9 @@ export default function ScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const a = (e.target as HTMLElement | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
-      const id = a?.getAttribute('href')?.slice(1);
+      const a = (e.target as HTMLElement | null)?.closest?.('a[href^="#"], a[href^="/#"]') as HTMLAnchorElement | null;
+      // "/#id" links come from shared parts (footer); scroll only if the section is on this page.
+      const id = a?.getAttribute('href')?.split('#')[1];
       if (!id) return;
       const el = document.getElementById(id);
       if (!el) return;

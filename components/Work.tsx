@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Reveal, RevealLine } from './Reveal';
 import PhotoViewer from './PhotoViewer';
+import { projectPageById } from '@/lib/pages';
 import { PROJECTS } from '@/lib/data';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -168,9 +169,16 @@ export default function Work() {
 
             <div className="wk-foot">
               <p>{project.summary}</p>
-              <button type="button" className="wk-link" onClick={() => setViewer(0)}>
-                Open photo collection <Arrow />
-              </button>
+              <div className="wk-links">
+                <button type="button" className="wk-link" onClick={() => setViewer(0)}>
+                  Open photo collection <Arrow />
+                </button>
+                {projectPageById(project.id) && (
+                  <a className="wk-link" href={`/projects/${projectPageById(project.id)!.slug}/`}>
+                    Project details <Arrow />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>

@@ -17,7 +17,7 @@ const TOPICS: [string, string][] = [
   ['services', 'your interior fit-out services'],
 ];
 
-export default function WhatsAppFab() {
+export default function WhatsAppFab({ topic: fixedTopic }: { topic?: string } = {}) {
   const [show, setShow] = useState(false);
   const [topic, setTopic] = useState<string | undefined>(undefined);
 
@@ -25,13 +25,13 @@ export default function WhatsAppFab() {
     const contact = document.getElementById('contact');
     let contactVisible = false;
     const update = () => {
-      setShow(window.scrollY > window.innerHeight * 0.8 && !contactVisible);
+      setShow(window.scrollY > (fixedTopic ? 240 : window.innerHeight * 0.8) && !contactVisible);
       const mid = window.innerHeight / 2;
       const hit = TOPICS.find(([id]) => {
         const r = document.getElementById(id)?.getBoundingClientRect();
         return r ? r.top < mid && r.bottom > mid : false;
       });
-      setTopic(hit?.[1]);
+      setTopic(fixedTopic ?? hit?.[1]);
     };
     const obs = new IntersectionObserver(
       ([entry]) => {
@@ -47,7 +47,7 @@ export default function WhatsAppFab() {
       obs.disconnect();
       window.removeEventListener('scroll', update);
     };
-  }, []);
+  }, [fixedTopic]);
 
   return (
     <a

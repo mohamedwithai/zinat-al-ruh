@@ -35,13 +35,18 @@ export default function Nav() {
     const wasOpen = menuOpen;
     if (menuOpen) setMenuOpen(false);
     const el = document.getElementById(href.slice(1));
-    if (el) setTimeout(() => scrollTo(el), wasOpen ? 380 : 0);
+    // On the service and project pages the section lives on the home page.
+    if (!el) {
+      window.location.href = `/${href}`;
+      return;
+    }
+    setTimeout(() => scrollTo(el), wasOpen ? 380 : 0);
   };
 
   return (
     <>
       <nav className={`nav${scrolled ? ' scrolled' : ''}`}>
-        <a href="#hero" className="logo-mark" onClick={(e) => go(e, '#hero')}>
+        <a href="/#hero" className="logo-mark" onClick={(e) => go(e, '#hero')}>
           <Image
             src="/assets/logo-color.png"
             alt="Zinat Al Ruh Technical Services LLC — Premium Interior Fit-Out Dubai"
@@ -70,7 +75,7 @@ export default function Nav() {
         <div id="menu-bg" onClick={() => setMenuOpen(false)} />
         <div id="menu-panel">
           {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="menu-link" data-num={l.num} onClick={(e) => go(e, l.href)}>
+            <a key={l.href} href={`/${l.href}`} className="menu-link" data-num={l.num} onClick={(e) => go(e, l.href)}>
               {l.label}
             </a>
           ))}

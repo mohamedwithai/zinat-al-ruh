@@ -1,52 +1,45 @@
-'use client';
+import type { Metadata } from 'next';
+import HomePage from '@/components/HomePage';
+import { JsonLd } from '@/components/sp';
+import { FAQS } from '@/lib/data';
+import { ORG_ID, abs } from '@/lib/seo';
 
-import { useState } from 'react';
-import ScrollProvider from '@/components/ScrollProvider';
-import Ambient from '@/components/Ambient';
-import Loader from '@/components/Loader';
-import Nav from '@/components/Nav';
-import Hero from '@/components/Hero';
-import Services from '@/components/Services';
-import Divisions from '@/components/Divisions';
-import Work from '@/components/Work';
-import Instagram from '@/components/Instagram';
-import About from '@/components/About';
-import Faq from '@/components/Faq';
-import Enquiry from '@/components/Enquiry';
-import Contact from '@/components/Contact';
-import TweaksPanel from '@/components/TweaksPanel';
-import LeadTracking from '@/components/LeadTracking';
-import WhatsAppFab from '@/components/WhatsAppFab';
+export const metadata: Metadata = {
+  alternates: { canonical: abs('/') },
+};
+
+// The home page's own entries in the structured-data graph. The business and
+// website nodes they point to are defined once in app/layout.tsx.
+const LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': abs('/#webpage'),
+      url: abs('/'),
+      name: 'Interior Fit-Out & Renovation Company in Dubai | Zinat Al Ruh',
+      isPartOf: { '@id': abs('/#website') },
+      about: { '@id': ORG_ID },
+      primaryImageOfPage: abs('/assets/og.jpg'),
+      inLanguage: 'en-AE',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': abs('/#faq'),
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
 
 export default function Page() {
-  const [loaded, setLoaded] = useState(false);
-
   return (
-    <ScrollProvider>
-      <Loader onDone={() => setLoaded(true)} />
-
-      {/* CSS ambient background */}
-      <Ambient />
-
-      <Nav />
-
-      <main style={{ position: 'relative', zIndex: 3 }}>
-        <Hero play={loaded} />
-        <Services />
-        <Divisions />
-        <Work />
-        <Instagram />
-        <About />
-        <Faq />
-        <Enquiry />
-        <Contact />
-      </main>
-
-      <WhatsAppFab />
-      <LeadTracking />
-
-      {/* Theme design tool from the prototype: development only, never shown to visitors. */}
-      {process.env.NODE_ENV !== 'production' && <TweaksPanel />}
-    </ScrollProvider>
+    <>
+      <JsonLd data={LD} />
+      <HomePage />
+    </>
   );
 }
