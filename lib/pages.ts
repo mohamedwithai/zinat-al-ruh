@@ -318,13 +318,14 @@ export const SERVICE_PAGES: ServicePage[] = [
     includes: [
       'Concept and space planning',
       'Photoreal 3D visualisation',
+      '3D walkthrough animation',
       'Material and finish boards',
       'Mood boards and design direction',
       'Budget-based design guidance',
       'Client presentation support',
     ],
     image: { src: '/assets/design/04-formal-living.webp', alt: 'Photoreal 3D render of a villa formal living and dining room by Zinat Al Ruh' },
-    projects: ['private-villa-dubai-3d-visualisation', 'villa-design-3d-visualisation', 'private-apartment-3d-visualisation'],
+    projects: ['palm-jumeirah-villa-3d-walkthrough', 'private-villa-dubai-3d-visualisation', 'villa-design-3d-visualisation', 'private-apartment-3d-visualisation'],
     faqs: [
       {
         q: 'What do I get from a design consultation?',
@@ -503,6 +504,29 @@ export const PROJECT_PAGES: ProjectPage[] = [
     topic: 'a villa design like your private villa project',
   },
 
+  {
+    slug: 'palm-jumeirah-villa-3d-walkthrough',
+    projectId: 'palm-villa',
+    title: 'Palm Jumeirah villa: 3D walkthrough animation',
+    metaTitle: 'Palm Jumeirah Villa 3D Walkthrough, Dubai | Zinat Al Ruh',
+    metaDescription:
+      'Watch a cinematic 3D walkthrough of a private villa on Palm Jumeirah, Dubai: living, kitchen, wine room, bedrooms, bathroom, study, lounge and bar.',
+    lead: 'A cinematic 3D walkthrough animation of a private villa on Palm Jumeirah, moving room by room through the finished design.',
+    body: [
+      'A walkthrough animation shows a design the way you would experience it: moving through the villa, room by room, with the light, materials and views as they will be. For this private villa on Palm Jumeirah, we produced a full 3D walkthrough so the design could be reviewed and presented before work began.',
+      'The film moves from the entrance through the living and dining space with its pool and sea views, the kitchen, a glass-fronted wine room and the open staircase, then on to the bedrooms, a marble bathroom, the study, the lounge and the bar.',
+    ],
+    scope: [
+      '3D walkthrough animation',
+      'Photoreal rendering and lighting',
+      'Entrance, living and dining',
+      'Kitchen and wine room',
+      'Staircase and bedrooms',
+      'Bathroom, study, lounge and bar',
+    ],
+    services: ['interior-design-consultation-dubai'],
+    topic: 'a 3D walkthrough like your Palm Jumeirah villa',
+  },
   {
     slug: 'private-apartment-3d-visualisation',
     projectId: 'apartment-3d',

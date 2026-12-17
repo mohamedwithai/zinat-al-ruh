@@ -70,7 +70,7 @@ export default async function ProjectPageRoute({ params }: Params) {
         ? {
             '@type': 'VideoObject',
             '@id': `${url}#video`,
-            name: `${project.name}, ${project.location}`,
+            name: `${project.name}: ${project.category}`,
             description: page.lead,
             thumbnailUrl: abs(project.slides[0].src),
             contentUrl: abs(project.film.src),
@@ -153,7 +153,7 @@ export default async function ProjectPageRoute({ params }: Params) {
               </>
             ),
           },
-          { k: 'Shown here', v: project.film ? `Project film, ${project.film.length}` : isRenderProject(project) ? `${project.slides.length} photoreal 3D renders` : `${project.slides.length} project photographs` },
+          { k: 'Shown here', v: project.film ? `${isRenderProject(project) ? '3D walkthrough film' : 'Project film'}, ${project.film.length}` : isRenderProject(project) ? `${project.slides.length} photoreal 3D renders` : `${project.slides.length} project photographs` },
           { k: 'Last updated', v: <time dateTime={CONTENT_UPDATED}>{CONTENT_UPDATED_LABEL}</time> },
         ]}
       />

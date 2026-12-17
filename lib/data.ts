@@ -182,6 +182,17 @@ export const PROJECTS: Project[] = [
     slides: PRIVATE_VILLA_SLIDES,
   },
   {
+    id: 'palm-villa',
+    name: 'Palm Jumeirah Villa',
+    category: '3D walkthrough animation',
+    location: 'Palm Jumeirah, Dubai',
+    summary: 'A cinematic 3D walkthrough of a private villa on Palm Jumeirah: entrance, living, kitchen, wine room, stair, bedrooms, bathroom, study, lounge and bar.',
+    slides: [
+      { src: '/assets/video/palm-jumeirah-villa-walkthrough-poster.webp', label: 'Living Room', meta: 'PALM JUMEIRAH · 3D WALKTHROUGH', alt: '3D walkthrough still of a Palm Jumeirah villa living room with floor-to-ceiling glass, pool and sea views' },
+    ],
+    film: { src: '/assets/video/palm-jumeirah-villa-walkthrough.mp4', duration: 'PT57S', length: '0:57', uploadDate: '2026-12-18' },
+  },
+  {
     id: 'apartment-3d',
     name: 'Private Apartment',
     category: '3D visualisation service',
@@ -193,7 +204,7 @@ export const PROJECTS: Project[] = [
 ];
 
 /** Projects shown as 3D renders rather than site photographs. */
-const RENDER_PROJECTS = ['villa-concept', 'private-villa', 'apartment-3d'];
+const RENDER_PROJECTS = ['villa-concept', 'private-villa', 'palm-villa', 'apartment-3d'];
 export const isRenderProject = (p: Project) => RENDER_PROJECTS.includes(p.id);
 /** The short line under a project name: the client if there is one, else the location. */
 export const projectPlace = (p: Project) => (p.client ? `Client: ${p.client}` : p.location);
@@ -230,11 +241,11 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Do you provide 3D visualisation for interior designers?',
-    a: 'Yes. We produce photoreal 3D renders for our own clients and as a service for interior design studios, so a design can be reviewed, approved and presented before any work starts on site.',
+    a: 'Yes. We produce photoreal 3D renders and 3D walkthrough animations for our own clients and as a service for interior design studios, so a design can be reviewed, approved and presented before any work starts on site.',
   },
   {
     q: 'Can I see examples of your work?',
-    a: 'Yes. Our project pages show completed fit-outs and renovations in Dubai, with photos and a before-and-after project film, as well as our villa and apartment 3D design work.',
+    a: 'Yes. Our project pages show completed fit-outs and renovations in Dubai, with photos and a before-and-after project film, as well as our villa and apartment 3D renders and a 3D villa walkthrough.',
   },
   {
     q: 'How do I start a project with you?',

@@ -136,7 +136,7 @@ export default function Work() {
                 <h3 className="wk-title font-display">{project.name}</h3>
               </div>
               <div className="wk-loc">
-                {projectPlace(project)} · {project.film ? `${project.film.length} film` : `${project.slides.length} views`}
+                {projectPlace(project)} · {project.film ? `${project.film.length} ${isRenderProject(project) ? 'walkthrough' : 'film'}` : `${project.slides.length} views`}
               </div>
             </div>
 
