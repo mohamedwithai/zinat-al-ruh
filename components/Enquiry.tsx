@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Reveal } from './Reveal';
+import { track } from '@/lib/track';
 
 // Web3Forms delivers straight to the mailbox registered against this key.
 // The access key is public by design (Web3Forms documents that it may be
@@ -70,6 +71,7 @@ export default function Enquiry() {
         throw new Error(result.message || 'Unable to send your enquiry right now.');
       }
 
+      track('generate_lead', { method: 'enquiry_form', location: 'enquiry', service: String(formData.get('service') || '') });
       setSent(true);
       form.reset();
     } catch (err) {

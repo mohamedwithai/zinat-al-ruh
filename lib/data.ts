@@ -16,7 +16,7 @@ export interface Service {
 export const SERVICES: Service[] = [
   { num: '01', name: 'Interior Fit-Out',          icon: 'building', desc: 'Turnkey interiors built and finished to a single accountable standard.',
     feature: {
-      image: '/assets/site/03-living-tv.jpg',
+      image: '/assets/site/03-living-tv.webp',
       alt: 'Living room with custom TV joinery, completed by Zinat Al Ruh in Dubai',
       href: '#work',
       collection: 'oud-metha',
@@ -30,7 +30,7 @@ export const SERVICES: Service[] = [
   { num: '06', name: 'Technical Coordination',    icon: 'gear',     desc: 'MEP, scheduling and trade coordination aligned by one team.' },
   { num: '07', name: 'Design Consultation',       icon: 'compass',  desc: 'Space planning, 3D visualisation and material direction before build.',
     feature: {
-      image: '/assets/design/04-formal-living.jpg',
+      image: '/assets/design/04-formal-living.webp',
       alt: 'Photoreal 3D render of a villa formal living and dining room',
       href: '#work',
       collection: 'villa-concept',
@@ -61,22 +61,22 @@ export interface Slide {
 }
 
 export const SITE_SLIDES: Slide[] = [
-  { src: '/assets/site/05-living-handover.jpg', label: 'Formal Living · Handover',     meta: 'COMPLETED SITE · DUBAI', alt: 'Formal living room at handover after a full interior fit-out in Dubai' },
-  { src: '/assets/site/06-dining-handover.jpg', label: 'Dining Lounge · Pre-Handover', meta: 'COMPLETED SITE · DUBAI', alt: 'Dining lounge finished and ready for handover, Dubai fit-out project' },
-  { src: '/assets/site/02-master-bedroom.jpg',  label: 'Master Bedroom · Furnished',   meta: 'RESIDENTIAL FIT-OUT',    alt: 'Furnished master bedroom with panelled headboard wall, residential fit-out in Dubai' },
-  { src: '/assets/site/03-living-tv.jpg',       label: 'Living Room · Joinery',        meta: 'RESIDENTIAL FIT-OUT',    alt: 'Living room with custom TV joinery unit, residential fit-out in Dubai' },
-  { src: '/assets/site/01-bedroom-wardrobe.jpg',label: 'Bedroom · Custom Wardrobe',    meta: 'RESIDENTIAL FIT-OUT',    alt: 'Bedroom with a built-in custom wardrobe, joinery by Zinat Al Ruh' },
-  { src: '/assets/site/04-kitchen-units.jpg',   label: 'Kitchen · Cabinetry',          meta: 'RESIDENTIAL FIT-OUT',    alt: 'Fitted kitchen cabinetry installed in a Dubai apartment' },
+  { src: '/assets/site/05-living-handover.webp', label: 'Formal Living · Handover',     meta: 'COMPLETED SITE · DUBAI', alt: 'Formal living room at handover after a full interior fit-out in Dubai' },
+  { src: '/assets/site/06-dining-handover.webp', label: 'Dining Lounge · Pre-Handover', meta: 'COMPLETED SITE · DUBAI', alt: 'Dining lounge finished and ready for handover, Dubai fit-out project' },
+  { src: '/assets/site/02-master-bedroom.webp',  label: 'Master Bedroom · Furnished',   meta: 'RESIDENTIAL FIT-OUT',    alt: 'Furnished master bedroom with panelled headboard wall, residential fit-out in Dubai' },
+  { src: '/assets/site/03-living-tv.webp',       label: 'Living Room · Joinery',        meta: 'RESIDENTIAL FIT-OUT',    alt: 'Living room with custom TV joinery unit, residential fit-out in Dubai' },
+  { src: '/assets/site/01-bedroom-wardrobe.webp',label: 'Bedroom · Custom Wardrobe',    meta: 'RESIDENTIAL FIT-OUT',    alt: 'Bedroom with a built-in custom wardrobe, joinery by Zinat Al Ruh' },
+  { src: '/assets/site/04-kitchen-units.webp',   label: 'Kitchen · Cabinetry',          meta: 'RESIDENTIAL FIT-OUT',    alt: 'Fitted kitchen cabinetry installed in a Dubai apartment' },
 ];
 
 export const DESIGN_SLIDES: Slide[] = [
-  { src: '/assets/design/04-formal-living.jpg',  label: 'Formal Living & Dining',   meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a villa formal living and dining room' },
-  { src: '/assets/design/05-living-dining.jpg',  label: 'Living & Dining Area',     meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of an open-plan villa living and dining area' },
-  { src: '/assets/design/07-stair.jpg',          label: 'Double-Height Stair',      meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a double-height villa staircase' },
-  { src: '/assets/design/03-entrance.jpg',       label: 'Entrance Foyer',           meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a villa entrance foyer' },
-  { src: '/assets/design/06-office-library.jpg', label: 'Home Office & Library',    meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a home office and library with built-in shelving' },
-  { src: '/assets/design/02-bathroom-marble.jpg',label: 'Master Bathroom · Marble', meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a marble master bathroom' },
-  { src: '/assets/design/01-master-bathroom.jpg',label: 'Guest Bathroom · Stone',   meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a stone-finished guest bathroom' },
+  { src: '/assets/design/04-formal-living.webp',  label: 'Formal Living & Dining',   meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a villa formal living and dining room' },
+  { src: '/assets/design/05-living-dining.webp',  label: 'Living & Dining Area',     meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of an open-plan villa living and dining area' },
+  { src: '/assets/design/07-stair.webp',          label: 'Double-Height Stair',      meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a double-height villa staircase' },
+  { src: '/assets/design/03-entrance.webp',       label: 'Entrance Foyer',           meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a villa entrance foyer' },
+  { src: '/assets/design/06-office-library.webp', label: 'Home Office & Library',    meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a home office and library with built-in shelving' },
+  { src: '/assets/design/02-bathroom-marble.webp',label: 'Master Bathroom · Marble', meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a marble master bathroom' },
+  { src: '/assets/design/01-master-bathroom.webp',label: 'Guest Bathroom · Stone',   meta: 'CONCEPT RENDER · VILLA', alt: '3D concept render of a stone-finished guest bathroom' },
 ];
 
 // ===== Projects ("Work in focus") =====
@@ -95,20 +95,20 @@ export interface Project {
 }
 
 export const OUD_METHA_SLIDES: Slide[] = [
-  { src: '/assets/site/07-oud-metha-office-partitions.jpg', label: 'Office Suite',   meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Office fit-out in Oud Metha, Dubai, with black-framed glass partitions and a glass-walled meeting room' },
-  { src: '/assets/site/08-oud-metha-office-glass.jpg',      label: 'Private Office', meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Black-framed glass office front with a glass pivot door, Oud Metha office fit-out in Dubai' },
-  { src: '/assets/site/09-oud-metha-ceiling.jpg',           label: 'Private Office', meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Gypsum ceiling with cove lighting, a round lit feature and a linear air diffuser in the Oud Metha office' },
+  { src: '/assets/site/07-oud-metha-office-partitions.webp', label: 'Office Suite',   meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Office fit-out in Oud Metha, Dubai, with black-framed glass partitions and a glass-walled meeting room' },
+  { src: '/assets/site/08-oud-metha-office-glass.webp',      label: 'Private Office', meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Black-framed glass office front with a glass pivot door, Oud Metha office fit-out in Dubai' },
+  { src: '/assets/site/09-oud-metha-ceiling.webp',           label: 'Private Office', meta: 'OUD METHA · COMMERCIAL FIT-OUT', alt: 'Gypsum ceiling with cove lighting, a round lit feature and a linear air diffuser in the Oud Metha office' },
 ];
 
 /** Residential photos, finished rooms first (the handover shots go last). */
 const bySrc = (srcs: string[]) => srcs.map((s) => SITE_SLIDES.find((x) => x.src.endsWith(s))!);
 export const RESIDENTIAL_SLIDES: Slide[] = bySrc([
-  '02-master-bedroom.jpg',
-  '03-living-tv.jpg',
-  '01-bedroom-wardrobe.jpg',
-  '04-kitchen-units.jpg',
-  '06-dining-handover.jpg',
-  '05-living-handover.jpg',
+  '02-master-bedroom.webp',
+  '03-living-tv.webp',
+  '01-bedroom-wardrobe.webp',
+  '04-kitchen-units.webp',
+  '06-dining-handover.webp',
+  '05-living-handover.webp',
 ]);
 
 /** Design renders, opening with the open-plan living and dining view. */

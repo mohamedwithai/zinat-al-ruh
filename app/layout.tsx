@@ -117,7 +117,7 @@ const JSON_LD = {
         '@type': 'Person',
         name: 'Ameer Ali',
         jobTitle: 'Operations Manager',
-        image: `${SITE}assets/team/ameer-ali.jpg`,
+        image: `${SITE}assets/team/ameer-ali.webp`,
       },
       knowsAbout: ['Interior fit-out', 'Renovation', 'Joinery', 'MEP coordination', 'Interior design', '3D visualisation'],
       hasOfferCatalog: {

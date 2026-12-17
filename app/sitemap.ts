@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         `${SITE_URL}/assets/og.jpg`,
         ...PROJECTS.flatMap((p) => p.slides).map((s) => `${SITE_URL}${s.src}`),
-        `${SITE_URL}/assets/team/ameer-ali.jpg`,
+        `${SITE_URL}/assets/team/ameer-ali.webp`,
       ],
     },
   ];

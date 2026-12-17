@@ -14,6 +14,8 @@ import Faq from '@/components/Faq';
 import Enquiry from '@/components/Enquiry';
 import Contact from '@/components/Contact';
 import TweaksPanel from '@/components/TweaksPanel';
+import LeadTracking from '@/components/LeadTracking';
+import WhatsAppFab from '@/components/WhatsAppFab';
 
 export default function Page() {
   const [loaded, setLoaded] = useState(false);
@@ -37,6 +39,9 @@ export default function Page() {
         <Enquiry />
         <Contact />
       </main>
+
+      <WhatsAppFab />
+      <LeadTracking />
 
       {/* Theme design tool from the prototype: development only, never shown to visitors. */}
       {process.env.NODE_ENV !== 'production' && <TweaksPanel />}

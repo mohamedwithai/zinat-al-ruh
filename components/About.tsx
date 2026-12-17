@@ -107,7 +107,7 @@ export default function About() {
             <Reveal as="article" className="ab-person" delay={0.05}>
               <div className="ab-photo">
                 <Image
-                  src="/assets/team/ameer-ali.jpg"
+                  src="/assets/team/ameer-ali.webp"
                   alt="Ameer Ali, Operations Manager at Zinat Al Ruh Technical Services"
                   fill
                   sizes="(max-width: 600px) 60vw, 220px"

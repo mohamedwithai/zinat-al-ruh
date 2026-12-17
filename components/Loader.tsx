@@ -15,10 +15,17 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   const barRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const wTimer = setInterval(() => setWIdx((i) => (i + 1) % WORDS.length), 900);
+    // Full intro on the first visit of a session; a quick fade on return visits,
+    // so people coming back to check the work are not made to wait again.
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('zar-intro') === '1';
+      sessionStorage.setItem('zar-intro', '1');
+    } catch {}
+    const duration = seen ? 450 : 1650;
+    const wTimer = setInterval(() => setWIdx((i) => (i + 1) % WORDS.length), duration / WORDS.length);
 
     const start = performance.now();
-    const duration = 2700;
     let raf = 0;
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
@@ -32,7 +39,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         setTimeout(() => {
           setDone(true);
           onDone();
-        }, 400);
+        }, 150);
       }
     };
     raf = requestAnimationFrame(tick);
