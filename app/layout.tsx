@@ -57,9 +57,11 @@ export const metadata: Metadata = {
     description: 'Design. Build. Supervise. Deliver.',
     images: ['https://zinatalruh.com/assets/og.jpg'],
   },
-  // Google Business Profile website verification.
+  // Google Business Profile website verification, and the region the business serves.
   other: {
     'business-profile-verification': 'bgIRgGJbV90BiORQNG2vt-l3dJN5fnPFo3PK-2ILsLw',
+    'geo.region': 'AE-DU',
+    'geo.placename': 'Dubai',
   },
 };
 
@@ -115,11 +117,15 @@ const JSON_LD = {
         availableLanguage: ['English'],
       },
       // Google Business Profile listing, so Google ties the site to the Maps entry.
-      hasMap: 'https://maps.app.goo.gl/nC7gLs5XKru1xE8u5',
+      // Permanent Maps link by listing ID (CID), plus the Knowledge Graph entity ID,
+      // so Google and AI answer engines tie this website to the same business.
+      hasMap: 'https://www.google.com/maps?cid=14530084241874175367',
       sameAs: [
         'https://www.instagram.com/zinat_alruh',
         'https://www.linkedin.com/company/zinatalruh/',
         'https://www.facebook.com/zinatalruh',
+        'https://www.google.com/maps?cid=14530084241874175367',
+        'https://www.google.com/search?kgmid=/g/11yrchgfjl',
       ],
       employee: {
         '@type': 'Person',
