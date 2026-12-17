@@ -460,11 +460,11 @@ export const PROJECT_PAGES: ProjectPage[] = [
     title: 'Private villa in Dubai: design and 3D visualisation',
     metaTitle: 'Private Villa Design & 3D Renders, Dubai | Zinat Al Ruh',
     metaDescription:
-      'Design consultation and photoreal 3D renders for a private villa in Dubai: living room, dining, double-height entrance, majlis and kitchen.',
+      'Design consultation and photoreal 3D renders for a private villa in Dubai: living, dining, double-height entrance, majlis, kitchen and family room.',
     lead: 'Interior design and photoreal 3D renders for a private villa in Dubai, from the double-height entrance to the kitchen.',
     body: [
       'For this private villa in Dubai, we planned and rendered the main living spaces so the client could see the finished interior before any work began on site.',
-      'The renders show a living room with a curved sofa and a dark marble TV wall, a dining room under a sculptural chandelier, a double-height entrance hall with a glass stair and timber slat wall, a majlis with a lit library wall, and a kitchen with a stone island and brass shelving.',
+      'The renders show a living room with a curved sofa and a dark marble TV wall, a dining room under a sculptural chandelier, a double-height entrance hall with a glass stair and timber slat wall, a majlis with a lit library wall, a kitchen with a stone island and brass shelving, and a double-height family living room with ring pendant lights and a lit timber TV and shelving wall.',
     ],
     scope: [
       'Design consultation',
@@ -473,6 +473,7 @@ export const PROJECT_PAGES: ProjectPage[] = [
       'Ceiling and lighting design',
       'Living, dining and majlis',
       'Entrance hall and kitchen',
+      'Family living and TV joinery wall',
     ],
     services: ['interior-design-consultation-dubai', 'custom-joinery-dubai', 'interior-fit-out-dubai'],
     topic: 'a villa design like your private villa project',
