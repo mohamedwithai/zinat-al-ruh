@@ -57,6 +57,10 @@ export const metadata: Metadata = {
     description: 'Design. Build. Supervise. Deliver.',
     images: ['https://zinatalruh.com/assets/og.jpg'],
   },
+  // Google Business Profile website verification.
+  other: {
+    'business-profile-verification': 'bgIRgGJbV90BiORQNG2vt-l3dJN5fnPFo3PK-2ILsLw',
+  },
 };
 
 export const viewport: Viewport = {
