@@ -7,7 +7,7 @@ import type { ProjectPage } from '@/lib/pages';
 import { coverOf, projectFor } from '@/lib/pages';
 
 export function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
 
 export function Breadcrumbs({ trail }: { trail: { name: string; href?: string }[] }) {

@@ -1,0 +1,19 @@
+# Security headers for every page and file, applied by Cloudflare static assets.
+#
+# Content-Security-Policy lists every outside service the site uses. A script,
+# frame or connection to anywhere else is blocked by the browser. When adding a
+# new service (a chat widget, a map embed, another analytics tool), add its
+# domain here, or it will not load.
+#   Google Analytics  www.googletagmanager.com, *.google-analytics.com,
+#                     analytics.google.com, www.google.com, *.doubleclick.net
+#   Enquiry form      api.web3forms.com
+#   Instagram images  behold.pictures (via the /api/instagram Worker)
+# Next.js writes small inline scripts and styles, hence 'unsafe-inline'.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://behold.pictures https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.ae https://*.doubleclick.net; font-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://*.doubleclick.net; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests

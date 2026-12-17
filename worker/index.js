@@ -72,8 +72,9 @@ export function shapePosts(posts) {
         .replace(/^@?zinat_alruh\s+/i, ''); // some captions start with the account name
       return {
         id: String(p.id || ''),
+        // Only https images: anything else is dropped below.
         url: typeof p.permalink === 'string' && p.permalink.startsWith('https://www.instagram.com/') ? p.permalink : '',
-        image,
+        image: safeImage(image),
         alt: String(p.altText || caption || 'Instagram post by Zinat Al Ruh').slice(0, 180),
         caption: caption.length > 140 ? `${caption.slice(0, 137).trimEnd()}…` : caption,
         type: p.isReel ? 'REEL' : String(p.mediaType || 'IMAGE'),
@@ -84,12 +85,23 @@ export function shapePosts(posts) {
     .slice(0, MAX_POSTS);
 }
 
+/** Accept only https image URLs, so the feed can never point the page at an unsafe address. */
+function safeImage(src) {
+  try {
+    const u = new URL(String(src || ''));
+    return u.protocol === 'https:' ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 function json(data, status, maxAge) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': `public, max-age=${maxAge}`,
+      'X-Content-Type-Options': 'nosniff',
     },
   });
 }

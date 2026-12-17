@@ -40,8 +40,15 @@ export default function Enquiry() {
     setSent(false);
     setError('');
 
-    const name = ((formData.get('name') as string) || '').trim();
-    const email = ((formData.get('email') as string) || '').trim();
+    // One line each, so nothing typed can add lines or headers to the email.
+    const oneLine = (v: FormDataEntryValue | null, max: number) =>
+      String(v || '').replace(/[\r\n\t]+/g, ' ').replace(/[<>]/g, '').trim().slice(0, max);
+    const name = oneLine(formData.get('name'), 80);
+    const email = oneLine(formData.get('email'), 120);
+    formData.set('name', name);
+    formData.set('email', email);
+    formData.set('phone', oneLine(formData.get('phone'), 30));
+    formData.set('message', String(formData.get('message') || '').slice(0, 3000));
 
     // Optional fields: send a readable placeholder rather than an empty row,
     // so the notification email never shows a blank value to the client.
@@ -123,17 +130,17 @@ export default function Enquiry() {
             <div className="enq-row">
               <div className="enq-field">
                 <label className="enq-label" htmlFor="enq-name">Full Name</label>
-                <input className="enq-input" id="enq-name" name="name" type="text" placeholder="Your name" required />
+                <input className="enq-input" id="enq-name" name="name" type="text" placeholder="Your name" autoComplete="name" maxLength={80} required />
               </div>
               <div className="enq-field">
                 <label className="enq-label" htmlFor="enq-email">Email Address</label>
-                <input className="enq-input" id="enq-email" name="email" type="email" placeholder="your@email.com" required />
+                <input className="enq-input" id="enq-email" name="email" type="email" placeholder="your@email.com" autoComplete="email" maxLength={120} required />
               </div>
             </div>
             <div className="enq-row">
               <div className="enq-field">
                 <label className="enq-label" htmlFor="enq-phone">Contact Number</label>
-                <input className="enq-input" id="enq-phone" name="phone" type="tel" placeholder="+971 xx xxx xxxx" />
+                <input className="enq-input" id="enq-phone" name="phone" type="tel" placeholder="+971 xx xxx xxxx" autoComplete="tel" maxLength={30} />
               </div>
               <div className="enq-field">
                 <label className="enq-label" htmlFor="enq-service">Service Required</label>
@@ -157,6 +164,7 @@ export default function Enquiry() {
                 className="enq-input enq-textarea"
                 id="enq-message"
                 name="message"
+                maxLength={3000}
                 rows={5}
                 placeholder="Tell us about your project — space type, size, timeline, or anything you'd like us to know."
               />
