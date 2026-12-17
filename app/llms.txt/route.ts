@@ -1,0 +1,47 @@
+// /llms.txt: a plain-text summary of the business for AI assistants and answer
+// engines (see llmstxt.org). Built from the same data as the pages, so it can
+// never say something the website does not.
+import { FAQS } from '@/lib/data';
+import { PROJECT_PAGES, SERVICE_PAGES, projectFor } from '@/lib/pages';
+import { BUSINESS_NAME, CONTENT_UPDATED, EMAIL, EMIRATES, MAPS_URL, OFFICE, PHONE_DISPLAY, abs } from '@/lib/seo';
+
+export const dynamic = 'force-static';
+
+export function GET() {
+  const lines = [
+    `# ${BUSINESS_NAME}`,
+    '',
+    `> Interior fit-out, renovation and technical services company based in ${OFFICE}. One team handles design consultation and 3D visualisation, fit-out and site execution for residential, commercial, retail and hospitality projects across all seven emirates of the UAE.`,
+    '',
+    `- Office: ${OFFICE}`,
+    `- Areas served: ${EMIRATES.join(', ')}`,
+    `- Phone and WhatsApp: ${PHONE_DISPLAY}`,
+    `- Email: ${EMAIL}`,
+    `- First step: a free site visit anywhere in the UAE, with an indicative budget and a delivery plan`,
+    `- Google Maps: ${MAPS_URL}`,
+    `- Website: ${abs('/')}`,
+    `- Last updated: ${CONTENT_UPDATED}`,
+    '',
+    '## Services',
+    '',
+    ...SERVICE_PAGES.map((s) => `- [${s.name}](${abs(`/services/${s.slug}/`)}): ${s.lead}`),
+    '',
+    '## Projects',
+    '',
+    ...PROJECT_PAGES.map((p) => {
+      const pr = projectFor(p);
+      return `- [${pr.name}](${abs(`/projects/${p.slug}/`)}) (${pr.category}, ${pr.location}): ${p.lead}`;
+    }),
+    '',
+    '## Frequently asked questions',
+    '',
+    ...FAQS.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    '## Contact',
+    '',
+    `- [Send an enquiry](${abs('/#enquiry')})`,
+    `- [All services](${abs('/services/')})`,
+    `- [Projects](${abs('/#work')})`,
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

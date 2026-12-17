@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import ProjectGallery from '@/components/ProjectGallery';
 import ProjectFilm from '@/components/ProjectFilm';
-import { Breadcrumbs, CtaBand, CtaButtons, JsonLd, ProjectCard } from '@/components/sp';
+import { isRenderProject } from '@/lib/data';
+import { Breadcrumbs, CtaBand, CtaButtons, JsonLd, ProjectCard, Facts } from '@/components/sp';
 import { PROJECT_PAGES, coverOf, projectFor, projectPageBySlug, serviceBySlug } from '@/lib/pages';
-import { ORG_ID, abs, breadcrumbLd } from '@/lib/seo';
+import { ORG_ID, abs, breadcrumbLd, BUSINESS_NAME, CONTENT_UPDATED, CONTENT_UPDATED_LABEL } from '@/lib/seo';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -57,6 +58,7 @@ export default async function ProjectPageRoute({ params }: Params) {
         description: page.metaDescription,
         isPartOf: { '@id': abs('/#website') },
         primaryImageOfPage: abs(coverOf(page).src),
+        dateModified: CONTENT_UPDATED,
         breadcrumb: breadcrumbLd([
           { name: 'Home', path: '/' },
           { name: 'Projects', path: '/#work' },
@@ -130,6 +132,31 @@ export default async function ProjectPageRoute({ params }: Params) {
           </div>
         </div>
       </section>
+
+      <Facts
+        title="Project facts"
+        items={[
+          { k: 'Project', v: project.name },
+          { k: 'Type', v: project.category },
+          { k: 'Location', v: project.location },
+          { k: 'Delivered by', v: BUSINESS_NAME },
+          {
+            k: 'Services',
+            v: (
+              <>
+                {services.map((sv, i) => (
+                  <span key={sv!.slug}>
+                    {i > 0 && ', '}
+                    <a href={`/services/${sv!.slug}/`}>{sv!.name}</a>
+                  </span>
+                ))}
+              </>
+            ),
+          },
+          { k: 'Shown here', v: project.film ? `Project film, ${project.film.length}` : isRenderProject(project) ? `${project.slides.length} photoreal 3D renders` : `${project.slides.length} project photographs` },
+          { k: 'Last updated', v: <time dateTime={CONTENT_UPDATED}>{CONTENT_UPDATED_LABEL}</time> },
+        ]}
+      />
 
       <section className="section section-tight" aria-label="Services on this project">
         <div className="max-w-[1500px] w-full mx-auto">

@@ -124,3 +124,25 @@ export function FaqBlock({ faqs, title }: { faqs: { q: string; a: string }[]; ti
     </section>
   );
 }
+
+/**
+ * Key facts as a definition list: short, self-contained statements that people
+ * can scan and that search and AI answer engines can quote directly.
+ */
+export function Facts({ title, items }: { title: string; items: { k: string; v: React.ReactNode }[] }) {
+  return (
+    <section className="section section-tight" aria-label={title}>
+      <div className="max-w-[1500px] w-full mx-auto">
+        <div className="eyebrow">{title.toUpperCase()}</div>
+        <dl className="sp-facts">
+          {items.map((i) => (
+            <div key={i.k} className="sp-fact">
+              <dt>{i.k}</dt>
+              <dd>{i.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}

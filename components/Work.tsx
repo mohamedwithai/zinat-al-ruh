@@ -6,7 +6,7 @@ import { Reveal, RevealLine } from './Reveal';
 import PhotoViewer from './PhotoViewer';
 import ProjectFilm from './ProjectFilm';
 import { projectPageById } from '@/lib/pages';
-import { PROJECTS } from '@/lib/data';
+import { PROJECTS, isRenderProject } from '@/lib/data';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -131,7 +131,7 @@ export default function Work() {
             <div className="wk-stage-head">
               <div>
                 <div className="wk-kicker">
-                  <span className="wk-dot" /> {project.category} / {project.film ? 'Project film' : ['villa-concept', 'private-villa', 'apartment-3d'].includes(project.id) ? '3D renders' : 'Project photographs'}
+                  <span className="wk-dot" /> {project.category} / {project.film ? 'Project film' : isRenderProject(project) ? '3D renders' : 'Project photographs'}
                 </div>
                 <h3 className="wk-title font-display">{project.name}</h3>
               </div>

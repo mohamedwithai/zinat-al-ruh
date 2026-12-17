@@ -3,10 +3,10 @@ export const dynamic = 'force-static';
 import type { MetadataRoute } from 'next';
 import { PROJECTS } from '@/lib/data';
 import { PROJECT_PAGES, SERVICE_PAGES, projectFor } from '@/lib/pages';
-import { abs } from '@/lib/seo';
+import { CONTENT_UPDATED, abs } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const now = new Date(CONTENT_UPDATED);
   return [
     {
       url: abs('/'),
@@ -39,6 +39,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
       images: projectFor(p).slides.map((s) => abs(s.src)),
+      // The project film, so it can appear in Google video results.
+      ...(projectFor(p).film && {
+        videos: [
+          {
+            title: projectFor(p).name,
+            description: p.lead,
+            thumbnail_loc: abs(projectFor(p).slides[0].src),
+            content_loc: abs(projectFor(p).film!.src),
+            duration: Number(projectFor(p).film!.duration.replace(/\D/g, '')),
+            publication_date: projectFor(p).film!.uploadDate,
+          },
+        ],
+      }),
     })),
   ];
 }

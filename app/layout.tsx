@@ -127,7 +127,7 @@ const JSON_LD = {
         jobTitle: 'Operations Manager',
         image: `${SITE}assets/team/ameer-ali.webp`,
       },
-      knowsAbout: ['Interior fit-out', 'Renovation', 'Joinery', 'MEP coordination', 'Interior design', '3D visualisation'],
+      knowsAbout: ['Interior fit-out', 'Office renovation', 'Villa and apartment renovation', 'Glass and aluminium works', 'Flooring', 'Custom joinery', 'MEP coordination', 'Interior design', '3D visualisation', 'Site supervision'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Interior fit-out and technical services',

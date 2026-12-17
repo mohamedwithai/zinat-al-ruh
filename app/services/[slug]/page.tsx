@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
-import { Breadcrumbs, CtaBand, CtaButtons, FaqBlock, JsonLd, ProjectCard } from '@/components/sp';
+import { Breadcrumbs, CtaBand, CtaButtons, FaqBlock, JsonLd, ProjectCard, Facts } from '@/components/sp';
 import { PROCESS, SERVICE_PAGES, projectPageBySlug, serviceBySlug } from '@/lib/pages';
-import { ORG_ID, abs, breadcrumbLd } from '@/lib/seo';
+import { ORG_ID, abs, breadcrumbLd, BUSINESS_NAME, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, EMIRATES, OFFICE } from '@/lib/seo';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -55,7 +55,12 @@ export default async function ServicePageRoute({ params }: Params) {
         url,
         image: abs(s.image.src),
         provider: { '@id': ORG_ID },
-        areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+        areaServed: EMIRATES.map((name) => ({ '@type': 'City', name })),
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: `${s.name}: what's included`,
+          itemListElement: s.includes.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+        },
       },
       {
         '@type': 'WebPage',
@@ -65,6 +70,7 @@ export default async function ServicePageRoute({ params }: Params) {
         description: s.metaDescription,
         isPartOf: { '@id': abs('/#website') },
         about: { '@id': `${url}#service` },
+        dateModified: CONTENT_UPDATED,
         breadcrumb: breadcrumbLd([
           { name: 'Home', path: '/' },
           { name: 'Services', path: '/services/' },
@@ -100,6 +106,33 @@ export default async function ServicePageRoute({ params }: Params) {
           </div>
         </div>
       </section>
+
+      <Facts
+        title="At a glance"
+        items={[
+          { k: 'Service', v: s.name },
+          { k: 'Provided by', v: `${BUSINESS_NAME}, ${OFFICE}` },
+          { k: 'Where', v: `All seven emirates: ${EMIRATES.join(', ')}` },
+          { k: 'Projects', v: 'Residential, commercial, retail and hospitality interiors' },
+          { k: 'First step', v: 'A free site visit, an indicative budget and a clear delivery plan, with no obligation' },
+          {
+            k: 'See it in our work',
+            v: projects.length ? (
+              <>
+                {projects.map((p, i) => (
+                  <span key={p!.slug}>
+                    {i > 0 && ', '}
+                    <a href={`/projects/${p!.slug}/`}>{p!.title}</a>
+                  </span>
+                ))}
+              </>
+            ) : (
+              <a href="/#work">Our projects</a>
+            ),
+          },
+          { k: 'Last updated', v: <time dateTime={CONTENT_UPDATED}>{CONTENT_UPDATED_LABEL}</time> },
+        ]}
+      />
 
       <section className="section section-tight" aria-label={`About ${s.name}`}>
         <div className="max-w-[1500px] w-full mx-auto sp-split">

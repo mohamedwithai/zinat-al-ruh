@@ -189,6 +189,10 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** Projects shown as 3D renders rather than site photographs. */
+const RENDER_PROJECTS = ['villa-concept', 'private-villa', 'apartment-3d'];
+export const isRenderProject = (p: Project) => RENDER_PROJECTS.includes(p.id);
+
 // ===== FAQ =====
 // Shown on the page and reused for the FAQPage structured data, so the two always match.
 // Answers only restate what the site already says (no prices or timelines).
@@ -214,6 +218,18 @@ export const FAQS: Faq[] = [
   {
     q: 'Can you handle both the design and the build?',
     a: 'Yes. Our design consultation covers space planning, material direction, mood boards and photoreal 3D visualisation. Our site team then carries out the work, so you have one accountable partner from the first site visit to final handover.',
+  },
+  {
+    q: 'Do you renovate offices in Dubai?',
+    a: 'Yes. We renovate and fit out offices in Dubai, from strip-out, new ceilings and glass partitions to MEP coordination, finishing and handover. Recent office projects include an office renovation in JVT and an office fit-out in Oud Metha.',
+  },
+  {
+    q: 'Do you provide 3D visualisation for interior designers?',
+    a: 'Yes. We produce photoreal 3D renders for our own clients and as a service for interior design studios, so a design can be reviewed, approved and presented before any work starts on site.',
+  },
+  {
+    q: 'Can I see examples of your work?',
+    a: 'Yes. Our project pages show completed fit-outs and renovations in Dubai, with photos and a before-and-after project film, as well as our villa and apartment 3D design work.',
   },
   {
     q: 'How do I start a project with you?',

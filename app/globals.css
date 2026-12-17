@@ -1465,3 +1465,14 @@
 .wk-film { margin-top: 4px; }
 .sp-film { margin-top: 36px; max-width: 1200px; }
 @media (max-width: 700px) { .pf { border-radius: 10px; } .sp-film { margin-top: 24px; } }
+
+/* ============================================================
+   FACTS (at a glance / project facts)
+   ============================================================ */
+.sp-facts { margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1px solid var(--line); }
+.sp-fact { padding: 16px 18px 16px 0; border-bottom: 1px solid var(--line); }
+.sp-fact dt { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-warm, #d4b07a); margin-bottom: 6px; }
+.sp-fact dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.sp-fact dd a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(195,154,74,.5); text-underline-offset: 3px; }
+.sp-fact dd a:hover { text-decoration-color: currentColor; }
+@media (max-width: 640px) { .sp-facts { grid-template-columns: 1fr; } .sp-fact { padding: 12px 0; } .sp-fact dd { font-size: 14px; } }
