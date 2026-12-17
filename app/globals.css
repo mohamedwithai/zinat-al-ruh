@@ -193,8 +193,8 @@
     pointer-events: none;
     z-index: 4;
   }
-  #hero { padding-top: 11rem; padding-bottom: 0; }
-  @media (max-width: 480px) { #hero { padding-top: 7rem; } }
+  #hero { padding-top: 8.5rem; padding-bottom: 3.5rem; }
+  @media (max-width: 480px) { #hero { padding-top: 6.5rem; padding-bottom: 2.5rem; } }
   #hero > .hero-content { position: relative; z-index: 3; }
 
   /* Scroll cue (animated line) */
@@ -1476,3 +1476,19 @@
 .sp-fact dd a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(195,154,74,.5); text-underline-offset: 3px; }
 .sp-fact dd a:hover { text-decoration-color: currentColor; }
 @media (max-width: 640px) { .sp-facts { grid-template-columns: 1fr; } .sp-fact { padding: 12px 0; } .sp-fact dd { font-size: 14px; } }
+
+/* ============================================================
+   HERO: kicker, proof line, phone sizing
+   ============================================================ */
+.hero-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; font-family: var(--font-manrope), system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; line-height: 1.5; color: var(--gold-warm); }
+.hero-kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-warm); box-shadow: 0 0 12px rgba(212,176,122,.7); flex: none; }
+.hero-proof { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 13px; letter-spacing: .04em; color: var(--ink-dim); }
+.hero-proof li { display: flex; align-items: center; gap: 9px; }
+.hero-proof li::before { content: ''; width: 14px; height: 14px; flex: none; background: no-repeat center / 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4b07a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+/* The scroll cue is decoration; where it would crowd the proof line, drop it. */
+@media (max-width: 1100px), (max-height: 820px) { #hero .scroll-cue { display: none; } }
+@media (max-width: 768px) {
+  .hero-title { font-size: clamp(42px, 14vw, 64px); line-height: 1.02; }
+  .hero-kicker { font-size: 10.5px; letter-spacing: .2em; margin-bottom: 18px; gap: 10px; }
+  .hero-proof { margin-top: 24px; gap: 8px 18px; font-size: 12.5px; }
+}

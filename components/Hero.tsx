@@ -40,12 +40,17 @@ export default function Hero({ play }: { play: boolean }) {
       <div className="max-w-[1600px] w-full mx-auto hero-content">
         <div className="max-w-[860px]">
           <h1 className="hero-title">
+            {/* What we do and where, visible first: for visitors and for search. */}
+            <motion.span className="hero-kicker" {...blur(0.05)}>
+              <span className="hero-kicker-dot" aria-hidden="true" />
+              Interior Fit-Out &amp; Renovation in Dubai, UAE
+            </motion.span>
             <RevealLine immediate={play} delay={0.1}>Design.</RevealLine>{' '}
             <RevealLine immediate={play} delay={0.2}>Build.</RevealLine>
             <br />
-            <RevealLine immediate={play} delay={0.3}>Supervise.</RevealLine>{' '}
+            <RevealLine immediate={play} delay={0.3}>Supervise.</RevealLine>
+            <br />
             <RevealLine immediate={play} delay={0.4} className="gold">Deliver.</RevealLine>
-            <span className="sr-only"> — Premium Interior Fit-Out in Dubai, UAE</span>
           </h1>
 
           <motion.div className="gold-line mt-8" {...blur(0.5)} />
@@ -76,6 +81,12 @@ export default function Hero({ play }: { play: boolean }) {
               Request a Site Visit <span className="arrow" />
             </a>
           </motion.div>
+
+          <motion.ul className="hero-proof" aria-label="Why clients choose us" {...blur(0.8)}>
+            <li>Free site visit</li>
+            <li>All 7 emirates</li>
+            <li>One team, design to handover</li>
+          </motion.ul>
         </div>
       </div>
 
