@@ -125,6 +125,14 @@ export const PRIVATE_VILLA_SLIDES: Slide[] = [
   { src: '/assets/design/14-villa-family-stair.webp',   label: 'Family Living & Stair', meta: 'PRIVATE VILLA · DUBAI', alt: '3D render of a villa family living area with a glass-balustrade stair, panelled walls and a marble floor' },
 ];
 
+/** Private apartment: 3D visualisation produced for 7 Elements Interiors. */
+export const APARTMENT_SLIDES: Slide[] = [
+  { src: '/assets/design/15-apartment-living.webp',         label: 'Living Room',       meta: '3D VISUALISATION · APARTMENT', alt: '3D render of a private apartment living room with a timber slat ceiling, curved sofa and lit niche shelving' },
+  { src: '/assets/design/16-apartment-kitchen-dining.webp', label: 'Kitchen & Dining',  meta: '3D VISUALISATION · APARTMENT', alt: '3D render of an open apartment kitchen with a marble island beside a dining table under a globe pendant light' },
+  { src: '/assets/design/17-apartment-entrance.webp',      label: 'Entrance Hallway',  meta: '3D VISUALISATION · APARTMENT', alt: '3D render of an apartment entrance hallway with timber panelling, a backlit round mirror and lit wall niches' },
+  { src: '/assets/design/18-apartment-bathroom.webp',      label: 'Guest Bathroom',    meta: '3D VISUALISATION · APARTMENT', alt: '3D render of a guest bathroom with ribbed stone walls, a floating timber vanity and lit niches' },
+];
+
 export const PROJECTS: Project[] = [
   {
     id: 'oud-metha',
@@ -157,6 +165,14 @@ export const PROJECTS: Project[] = [
     location: 'Dubai',
     summary: 'Interior design and photoreal 3D renders for a private villa: living, dining, entrance, majlis, kitchen and family living.',
     slides: PRIVATE_VILLA_SLIDES,
+  },
+  {
+    id: 'apartment-3d',
+    name: 'Private Apartment',
+    category: '3D visualisation service',
+    location: 'For 7 Elements Interiors',
+    summary: 'Photoreal 3D renders of a private apartment, produced for 7 Elements Interiors: living, kitchen and dining, entrance and bathroom.',
+    slides: APARTMENT_SLIDES,
   },
 ];
 

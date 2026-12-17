@@ -324,7 +324,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Client presentation support',
     ],
     image: { src: '/assets/design/04-formal-living.webp', alt: 'Photoreal 3D render of a villa formal living and dining room by Zinat Al Ruh' },
-    projects: ['private-villa-dubai-3d-visualisation', 'villa-design-3d-visualisation'],
+    projects: ['private-villa-dubai-3d-visualisation', 'villa-design-3d-visualisation', 'private-apartment-3d-visualisation'],
     faqs: [
       {
         q: 'What do I get from a design consultation?',
@@ -477,6 +477,30 @@ export const PROJECT_PAGES: ProjectPage[] = [
     ],
     services: ['interior-design-consultation-dubai', 'custom-joinery-dubai', 'interior-fit-out-dubai'],
     topic: 'a villa design like your private villa project',
+  },
+
+  {
+    slug: 'private-apartment-3d-visualisation',
+    projectId: 'apartment-3d',
+    title: 'Private apartment: 3D visualisation',
+    metaTitle: 'Apartment 3D Visualisation, Dubai | Zinat Al Ruh',
+    metaDescription:
+      'Photoreal 3D renders of a private apartment, produced for 7 Elements Interiors: living room, kitchen and dining, entrance hallway and bathroom.',
+    lead: 'Photoreal 3D renders of a private apartment, produced for the interior design studio 7 Elements Interiors.',
+    body: [
+      'We provide 3D visualisation as a service for designers and studios as well as for our own clients. For this private apartment, we produced photoreal renders for 7 Elements Interiors, so the design could be reviewed and presented before work began.',
+      'The renders show a living room under a timber slat ceiling with lit niche shelving, an open kitchen with a marble island beside the dining table, an entrance hallway with timber panelling and a backlit round mirror, and a guest bathroom with ribbed stone walls and a floating timber vanity.',
+    ],
+    scope: [
+      'Photoreal 3D visualisation',
+      'Rendering for a design studio',
+      'Living room and kitchen',
+      'Dining and entrance hallway',
+      'Guest bathroom',
+      'Materials, lighting and styling',
+    ],
+    services: ['interior-design-consultation-dubai'],
+    topic: 'a 3D visualisation like your private apartment renders',
   },
 ];
 
