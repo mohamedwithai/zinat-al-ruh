@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import ProjectGallery from '@/components/ProjectGallery';
+import ProjectFilm from '@/components/ProjectFilm';
 import { Breadcrumbs, CtaBand, CtaButtons, JsonLd, ProjectCard } from '@/components/sp';
 import { PROJECT_PAGES, coverOf, projectFor, projectPageBySlug, serviceBySlug } from '@/lib/pages';
 import { ORG_ID, abs, breadcrumbLd } from '@/lib/seo';
@@ -63,7 +64,19 @@ export default async function ProjectPageRoute({ params }: Params) {
         ]),
         inLanguage: 'en-AE',
       },
-      {
+      project.film
+        ? {
+            '@type': 'VideoObject',
+            '@id': `${url}#video`,
+            name: `${project.name}, ${project.location}`,
+            description: page.lead,
+            thumbnailUrl: abs(project.slides[0].src),
+            contentUrl: abs(project.film.src),
+            uploadDate: project.film.uploadDate,
+            duration: project.film.duration,
+            creator: { '@id': ORG_ID },
+          }
+        : {
         '@type': 'ImageGallery',
         '@id': `${url}#gallery`,
         name: project.name,
@@ -91,7 +104,11 @@ export default async function ProjectPageRoute({ params }: Params) {
             </div>
             <CtaButtons topic={page.topic} />
           </div>
-          <ProjectGallery slides={project.slides} title={project.name} />
+          {project.film ? (
+            <ProjectFilm project={project} className="sp-film" />
+          ) : (
+            <ProjectGallery slides={project.slides} title={project.name} />
+          )}
         </div>
       </section>
 

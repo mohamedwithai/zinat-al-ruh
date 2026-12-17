@@ -89,7 +89,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Snagging and handover',
     ],
     image: { src: '/assets/site/03-living-tv.webp', alt: 'Living room with custom TV joinery, interior fit-out by Zinat Al Ruh in Dubai' },
-    projects: ['oud-metha-office-fit-out', 'residential-interiors-dubai'],
+    projects: ['oud-metha-office-fit-out', 'jvt-office-renovation-dubai', 'residential-interiors-dubai'],
     faqs: [
       {
         q: 'What is included in an interior fit-out?',
@@ -130,7 +130,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Final finishing and snagging',
     ],
     image: { src: '/assets/site/05-living-handover.webp', alt: 'Formal living room at handover after renovation and finishing works in Dubai' },
-    projects: ['residential-interiors-dubai'],
+    projects: ['jvt-office-renovation-dubai', 'residential-interiors-dubai'],
     faqs: [
       {
         q: 'Can you renovate a property while we still use it?',
@@ -169,7 +169,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Interior glazing',
     ],
     image: { src: '/assets/site/08-oud-metha-office-glass.webp', alt: 'Black-framed glass office front with a glass pivot door, Oud Metha office in Dubai' },
-    projects: ['oud-metha-office-fit-out'],
+    projects: ['oud-metha-office-fit-out', 'jvt-office-renovation-dubai'],
     faqs: [
       {
         q: 'Do you install glass partitions for offices?',
@@ -285,7 +285,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Site checks before works are closed up',
     ],
     image: { src: '/assets/site/09-oud-metha-ceiling.webp', alt: 'Gypsum ceiling with cove lighting and a linear air diffuser, Oud Metha office in Dubai' },
-    projects: ['oud-metha-office-fit-out'],
+    projects: ['oud-metha-office-fit-out', 'jvt-office-renovation-dubai'],
     faqs: [
       {
         q: 'What does technical coordination mean in a fit-out?',
@@ -364,7 +364,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Final handover support',
     ],
     image: { src: '/assets/site/07-oud-metha-office-partitions.webp', alt: 'Office fit-out on site in Oud Metha, Dubai, with glass partitions and a meeting room' },
-    projects: ['oud-metha-office-fit-out', 'residential-interiors-dubai'],
+    projects: ['jvt-office-renovation-dubai', 'oud-metha-office-fit-out', 'residential-interiors-dubai'],
     faqs: [
       {
         q: 'Do you supervise the work yourselves?',
@@ -429,6 +429,30 @@ export const PROJECT_PAGES: ProjectPage[] = [
     ],
     services: ['interior-fit-out-dubai', 'custom-joinery-dubai', 'renovation-finishing-dubai', 'site-work-execution-dubai'],
     topic: 'a home interior like your residential projects',
+  },
+  {
+    slug: 'jvt-office-renovation-dubai',
+    projectId: 'jvt-office',
+    title: 'JVT office renovation, from strip-out to handover',
+    metaTitle: 'JVT Office Renovation, Dubai | Zinat Al Ruh Projects',
+    metaDescription:
+      'Watch an office renovation in JVT, Dubai, from strip-out to handover: ceilings, glass partitions, MEP, finishing and the completed office.',
+    lead: 'An office renovation in JVT, Dubai, filmed from the first day of strip-out to the finished, handed-over office.',
+    body: [
+      'The office started with bare walls and bare floors. We stripped out the old fit-out, then built new ceilings and partitions, re-routed the MEP services, and completed the finishing works before handover.',
+      'The finished office has glass-partitioned rooms, a boardroom, a lounge, open-plan workstations and a new washroom. The film follows the work through all five stages, from site to suite.',
+    ],
+    scope: [
+      'Strip-out of the existing office',
+      'New ceilings and partitions',
+      'Glass partitions and boardroom',
+      'MEP services re-routed',
+      'Finishing works and washroom',
+      'Lounge and open-plan workstations',
+      'Handover',
+    ],
+    services: ['renovation-finishing-dubai', 'interior-fit-out-dubai', 'glass-aluminium-works-dubai', 'mep-technical-coordination-dubai', 'site-work-execution-dubai'],
+    topic: 'an office renovation like your JVT project',
   },
   {
     slug: 'villa-design-3d-visualisation',

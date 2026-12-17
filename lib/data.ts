@@ -92,6 +92,8 @@ export interface Project {
   location: string;
   summary: string;
   slides: Slide[];
+  /** A project film, shown in place of the photos. The first slide is its cover. */
+  film?: { src: string; /** ISO 8601 duration, e.g. PT43S. */ duration: string; /** Shown to visitors, e.g. 0:43. */ length: string; uploadDate: string };
 }
 
 export const OUD_METHA_SLIDES: Slide[] = [
@@ -149,6 +151,17 @@ export const PROJECTS: Project[] = [
     location: 'Dubai',
     summary: 'Bedrooms, living rooms and kitchens completed and handed over, with custom joinery throughout.',
     slides: RESIDENTIAL_SLIDES,
+  },
+  {
+    id: 'jvt-office',
+    name: 'JVT Office Renovation',
+    category: 'Office renovation',
+    location: 'JVT, Dubai',
+    summary: 'An office renovation in JVT, filmed from strip-out to handover: ceilings and glass partitions, MEP, finishing and the completed office.',
+    slides: [
+      { src: '/assets/video/jvt-office-renovation-poster.webp', label: 'Completed Office', meta: 'JVT · OFFICE RENOVATION', alt: 'Completed office renovation in JVT, Dubai, with a reception desk, glass partitions and lounge seating' },
+    ],
+    film: { src: '/assets/video/jvt-office-renovation.mp4', duration: 'PT43S', length: '0:43', uploadDate: '2026-12-17' },
   },
   {
     id: 'villa-concept',

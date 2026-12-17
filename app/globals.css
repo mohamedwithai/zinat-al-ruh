@@ -1456,3 +1456,12 @@
   .sp-prose p { font-size: 15px; }
   .sp-steps li { padding: 22px; }
 }
+
+/* ============================================================
+   PROJECT FILM (video in place of photos)
+   ============================================================ */
+.pf { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; }
+.pf-video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.wk-film { margin-top: 4px; }
+.sp-film { margin-top: 36px; max-width: 1200px; }
+@media (max-width: 700px) { .pf { border-radius: 10px; } .sp-film { margin-top: 24px; } }
