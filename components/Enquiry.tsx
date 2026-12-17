@@ -15,7 +15,7 @@ const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 // Hardcoded deliberately: a build-time env var made the form fail silently
 // whenever a host was misconfigured, which is the wrong failure mode for a
 // site handed over without ongoing maintenance.
-const ACCESS_KEY = '73202b51-942b-406b-9cae-2d567c110883';
+const ACCESS_KEY = '243d9c96-723a-455b-8eec-884612e5b65b';
 
 export default function Enquiry() {
   const [sent, setSent] = useState(false);
