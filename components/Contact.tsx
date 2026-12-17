@@ -154,6 +154,19 @@ export default function Contact() {
             <a href="mailto:sales@zinatalruh.com">Email</a>
             <a href="tel:+971585258199">Call</a>
             <a
+              href="https://maps.app.goo.gl/nC7gLs5XKru1xE8u5"
+              target="_blank"
+              rel="noopener"
+              aria-label="Review us on Google"
+              data-track="google_review"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              Review us
+            </a>
+            <a
               href="https://www.instagram.com/zinat_alruh"
               target="_blank"
               rel="noopener"

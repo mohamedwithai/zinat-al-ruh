@@ -15,6 +15,10 @@ export default function LeadTracking() {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a) return;
+      if (a.dataset.track === 'google_review') {
+        track('review_click', { location: 'footer' });
+        return;
+      }
       const href = a.getAttribute('href') || '';
       const method = href.startsWith('https://wa.me')
         ? 'whatsapp'

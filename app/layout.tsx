@@ -114,7 +114,7 @@ const JSON_LD = {
         availableLanguage: ['English'],
       },
       // Google Business Profile listing, so Google ties the site to the Maps entry.
-      hasMap: 'https://share.google/1wCTLQanYkYYGsnXd',
+      hasMap: 'https://maps.app.goo.gl/nC7gLs5XKru1xE8u5',
       sameAs: [
         'https://www.instagram.com/zinat_alruh',
         'https://www.linkedin.com/company/zinatalruh/',
