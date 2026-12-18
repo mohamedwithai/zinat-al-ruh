@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import { Breadcrumbs, CtaBand, CtaButtons, FaqBlock, JsonLd, ProjectCard, Facts } from '@/components/sp';
 import { PROCESS, SERVICE_PAGES, projectPageBySlug, serviceBySlug } from '@/lib/pages';
-import { AREA_PAGES, COST_GUIDE } from '@/lib/guides';
+import { AREA_PAGES } from '@/lib/guides';
 import { ORG_ID, abs, breadcrumbLd, BUSINESS_NAME, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, EMIRATES, OFFICE } from '@/lib/seo';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -193,12 +193,9 @@ export default async function ServicePageRoute({ params }: Params) {
           <div className="max-w-[1500px] w-full mx-auto">
             <div className="eyebrow">OFFICE FIT-OUT IN DUBAI</div>
             <h2 className="sp-h2 font-display mt-4">
-              By area, and what it <em>costs</em>
+              Office fit-out <em>by area</em>
             </h2>
             <ul className="sp-chips">
-              <li>
-                <a href={`/guides/${COST_GUIDE.slug}/`}>Office fit-out cost guide</a>
-              </li>
               {AREA_PAGES.map((a) => (
                 <li key={a.slug}>
                   <a href={`/areas/${a.slug}/`}>Office fit-out in {a.area}</a>

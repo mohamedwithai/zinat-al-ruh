@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { SERVICE_PAGES } from '@/lib/pages';
-import { AREA_PAGES, COST_GUIDE } from '@/lib/guides';
+import { AREA_PAGES } from '@/lib/guides';
 
 /**
  * Site footer, shared by the home page and the service and project pages.
@@ -27,9 +27,6 @@ export default function Footer() {
               <a href={`/areas/${a.slug}/`}>{a.area}</a>
             </li>
           ))}
-          <li>
-            <a href={`/guides/${COST_GUIDE.slug}/`}>Cost guide</a>
-          </li>
         </ul>
       </nav>
       <footer className="footer-bar">

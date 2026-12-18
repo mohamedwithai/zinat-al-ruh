@@ -240,10 +240,6 @@ export const FAQS: Faq[] = [
     a: 'Yes. We renovate and fit out offices in Dubai, from strip-out, new ceilings and glass partitions to MEP coordination, finishing and handover. Recent office projects include an office renovation in JVT and an office fit-out in Oud Metha.',
   },
   {
-    q: 'How much does an office fit-out cost in Dubai?',
-    a: 'Most office fit-outs we quote cost AED 80 to 150 per sq ft, excluding furniture, so a 2,000 sq ft office would usually be AED 160,000 to 300,000. The exact price depends on the condition of the space, the layout, glass, joinery, MEP work and finishes, and we confirm it in a written quote after a free site visit.',
-  },
-  {
     q: 'Do you provide 3D visualisation for interior designers?',
     a: 'Yes. We produce photoreal 3D renders and 3D walkthrough animations for our own clients and as a service for interior design studios, so a design can be reviewed, approved and presented before any work starts on site.',
   },

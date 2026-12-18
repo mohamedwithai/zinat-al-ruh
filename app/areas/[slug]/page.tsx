@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import { Breadcrumbs, CtaBand, CtaButtons, FaqBlock, Facts, JsonLd, ProjectCard } from '@/components/sp';
-import { AREA_PAGES, COST_GUIDE, PRICE_RANGE, areaBySlug, areaFaqs } from '@/lib/guides';
+import { AREA_PAGES, PRICE_RANGE, areaBySlug, areaFaqs } from '@/lib/guides';
 import { projectPageBySlug, serviceBySlug } from '@/lib/pages';
 import { ORG_ID, abs, breadcrumbLd, BUSINESS_NAME, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, OFFICE } from '@/lib/seo';
 
@@ -117,11 +117,7 @@ export default async function AreaPageRoute({ params }: Params) {
           { k: 'Provided by', v: `${BUSINESS_NAME}, ${OFFICE}` },
           {
             k: 'Typical cost',
-            v: (
-              <>
-                {PRICE_RANGE}, excluding furniture. <a href={`/guides/${COST_GUIDE.slug}/`}>See the cost guide</a>
-              </>
-            ),
+            v: `${PRICE_RANGE}, excluding furniture. Confirmed in a written quote after a free site visit`,
           },
           { k: 'First step', v: 'A free site visit, an indicative budget and a clear delivery plan, with no obligation' },
           {
@@ -183,16 +179,13 @@ export default async function AreaPageRoute({ params }: Params) {
 
       <section className="section section-tight" aria-label="More areas">
         <div className="max-w-[1500px] w-full mx-auto">
-          <div className="eyebrow">MORE AREAS AND GUIDES</div>
+          <div className="eyebrow">MORE AREAS</div>
           <ul className="sp-chips">
             {others.map((o) => (
               <li key={o.slug}>
                 <a href={`/areas/${o.slug}/`}>Office fit-out in {o.area}</a>
               </li>
             ))}
-            <li>
-              <a href={`/guides/${COST_GUIDE.slug}/`}>Office fit-out cost in Dubai</a>
-            </li>
           </ul>
         </div>
       </section>
